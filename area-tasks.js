@@ -34,9 +34,9 @@
         return matches;
     }
     function chatStatus(text) {
-        var field=$('task-chat-status'),value=text+(lastDetected?' '+lastDetected:'');
+        var field=$('task-chat-status'),value='Auto-mark checks visible chat.';
         if(field.textContent!==value)field.textContent=value;
-        field.title=value;
+        field.title=text+(lastDetected?' '+lastDetected:'');
     }
     function watchChat(force) {
         if(!catalogue||$('view-tasks').classList.contains('hidden'))return;
