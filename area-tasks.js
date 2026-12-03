@@ -20,6 +20,10 @@
     function change(fn) { undoState=JSON.stringify(state);fn();save();render(); }
     function mark(task,done) { change(function(){if(done)state.done[task.page]=true;else delete state.done[task.page];}); }
     function norm(s) { return String(s).toLowerCase().replace(/[^a-z0-9]/g,''); }
+    function currentTaskPage(page) {
+        var replacements=catalogue&&catalogue.replacements||{};
+        return Object.prototype.hasOwnProperty.call(replacements,page)?replacements[page]:page;
+    }
     function markChatCompletions(names) {
         if(!catalogue)return [];
         var tasks=allTasks(),matches=[];
@@ -60,8 +64,8 @@
         var value=JSON.parse(decodeURIComponent(escape(atob(code.trim().slice(PREFIX.length)))));
         if(!value || value.version!==1 || !value.done || typeof value.done!=='object' || Array.isArray(value.done))throw Error('Invalid task backup.');
         var done={},notes={};
-        Object.keys(value.done).forEach(function(k){if(byPage[k] && value.done[k]===true)done[k]=true;});
-        Object.keys(value.notes||{}).forEach(function(k){if(byPage[k] && typeof value.notes[k]==='string')notes[k]=value.notes[k].slice(0,2000);});
+        Object.keys(value.done).forEach(function(k){var page=currentTaskPage(k);if(byPage[page] && value.done[k]===true)done[page]=true;});
+        Object.keys(value.notes||{}).forEach(function(k){var page=currentTaskPage(k);if(byPage[page] && typeof value.notes[k]==='string' && !notes[page])notes[page]=value.notes[k].slice(0,2000);});
         return {done:done,notes:notes};
     }
     function exportCode() { return PREFIX+btoa(unescape(encodeURIComponent(JSON.stringify({version:1,done:state.done,notes:state.notes})))); }
@@ -111,9 +115,18 @@
     function loadCatalogue() {
         if(catalogue){render();return;}if(loading)return;loading=true;$('task-list').textContent='Loading area tasks…';
         var base=location.protocol==='file:'?'https://mcgowanandrew1993.github.io/rs3-quest-helper-assist-fix/':location.href;
-        fetch(new URL('area-tasks-data.json?v=4.11',base).href).then(function(r){if(!r.ok)throw Error('Could not load tasks ('+r.status+').');return r.json();}).then(function(data){
+        fetch(new URL('area-tasks-data.json?v=4.12',base).href).then(function(r){if(!r.ok)throw Error('Could not load tasks ('+r.status+').');return r.json();}).then(function(data){
             if(!data.groups||!data.groups.length)throw Error('Task catalogue is empty.');catalogue=data;var areas=[];
             catalogue.groups.forEach(function(g){if(areas.indexOf(g.area)<0)areas.push(g.area);g.tasks.forEach(function(t){byPage[t.page]={area:g.area,tier:g.tier};});});
+            var migrated=false;
+            Object.keys(catalogue.replacements||{}).forEach(function(old){
+                var page=currentTaskPage(old);if(!byPage[page])return;
+                if(state.done[old]===true && !state.done[page]){state.done[page]=true;migrated=true;}
+                if(state.notes[old] && !state.notes[page]){state.notes[page]=state.notes[old];migrated=true;}
+                if(Object.prototype.hasOwnProperty.call(state.done,old)){delete state.done[old];migrated=true;}
+                if(Object.prototype.hasOwnProperty.call(state.notes,old)){delete state.notes[old];migrated=true;}
+            });
+            if(migrated)save();
             areas.forEach(function(area){var option=node('option',null,area);option.value=area;$('task-area').appendChild(option);});
             if(areas.indexOf(prefs.area)<0)prefs.area='';if(!catalogue.groups.some(function(g){return (!prefs.area||g.area===prefs.area)&&g.tier===prefs.tier;}))prefs.tier='';
             $('task-area').value=prefs.area;render();watchChat(false);
