@@ -854,3 +854,8 @@ button.active {
 .task-note-label textarea { display:block; margin-top:4px; resize:vertical; }
 .task-source { padding:6px 8px; border-top:1px solid var(--border); font-size:10px; color:var(--muted); flex-shrink:0; }
 .task-empty { padding:12px 4px; color:var(--muted); }
+.task-chat-tools { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-top:8px; font-size:11px; }
+.task-chat-tools label { white-space:nowrap; }
+.task-chat-tools select { min-width:0; background:var(--panel-2); color:var(--text); border:1px solid var(--border); padding:3px; font:inherit; }
+.task-chat-tools button { padding:3px 6px; font-size:11px; }
+.task-chat-status { color:var(--muted); font-size:11px; margin-top:5px; }

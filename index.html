@@ -4,10 +4,10 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>RS3 Quest Helper</title>
-	<link rel="stylesheet" href="style.css?v=4.9">
+	<link rel="stylesheet" href="style.css?v=4.10">
 </head>
 <body>
-	<div class="build-strip"><span>Assist Fix v4.9</span><button id="refresh-test-app" type="button">Reload update</button></div>
+	<div class="build-strip"><span>Assist Fix v4.10</span><button id="refresh-test-app" type="button">Reload update</button></div>
 	<div id="alt1-banner" class="banner hidden">
 		Not running inside Alt1.
 		<a id="addtoalt1" href="#">Click here to add this app to Alt1</a>
@@ -23,10 +23,12 @@
 			<div class="task-filter-row"><select id="task-area" aria-label="Area"><option value="">All areas</option></select><label><input id="task-hide-done" type="checkbox"> Hide completed</label></div>
 			<div id="task-tiers" class="task-tiers" aria-label="Difficulty"></div>
 			<div id="task-summary" class="task-summary" aria-live="polite"></div>
+			<div class="task-chat-tools"><label><input id="task-watch-chat" type="checkbox"> Auto-mark from chat</label><select id="task-chat-side" aria-label="Chat position"><option value="left">Bottom-left chat</option><option value="right">Bottom-right chat</option></select><button id="task-chat-scan">Scan now</button></div>
+			<p id="task-chat-status" class="task-chat-status" role="status"></p>
 			<details class="task-backup"><summary>Import / export task progress</summary><p>Use checkboxes or “Mark tier complete” to copy your in-game progress here. These backups are separate from quest progress.</p><textarea id="task-backup-code" rows="3" aria-label="Task progress backup" placeholder="Export a backup or paste a task backup here"></textarea><div class="task-actions"><button id="task-export">Export code</button><button id="task-import">Import code</button></div><p id="task-backup-status" aria-live="polite"></p></details>
 		</div>
 		<main id="task-list" aria-label="Area tasks"></main>
-		<footer class="task-source">Tracked manually · <a href="https://runescape.wiki/w/Area_Tasks_achievements" target="_blank" rel="noopener">RuneScape Wiki</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a></footer>
+		<footer class="task-source">Manual + visible chat · <a href="https://runescape.wiki/w/Area_Tasks_achievements" target="_blank" rel="noopener">RuneScape Wiki</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a></footer>
 	</div>
 	<!-- Home view: searchable quest index -->
 	<div id="view-home" class="view">
@@ -206,15 +208,16 @@
 	<script src="libs/dialog.js"></script>
 	<script src="libs/chatbox.js"></script>
 	<script src="libs/font_digits.js"></script>
-	<script src="dialog-frame.js?v=4.9"></script>
-<script src="fallback-auto.js?v=4.9"></script>
-<script src="dialog-fallback.js?v=4.9"></script>
+	<script src="dialog-frame.js?v=4.10"></script>
+<script src="fallback-auto.js?v=4.10"></script>
+<script src="dialog-fallback.js?v=4.10"></script>
 <script src="ocr/tesseract.min.js"></script>
-<script src="dialog-text.js?v=4.9"></script>
-<script src="completion-frame.js?v=4.9"></script>
-<script src="quest-completion.js?v=4.9"></script>
-<script src="app.js?v=4.9"></script>
-<script src="area-tasks.js?v=4.9"></script>
+<script src="dialog-text.js?v=4.10"></script>
+<script src="completion-frame.js?v=4.10"></script>
+<script src="quest-completion.js?v=4.10"></script>
+<script src="app.js?v=4.10"></script>
+<script src="area-task-chat.js?v=4.10"></script>
+<script src="area-tasks.js?v=4.10"></script>
 </body>
 </html>
 

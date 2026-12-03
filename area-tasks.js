@@ -1,11 +1,11 @@
-/* Manual Area Tasks tracker. Catalogue: RuneScape Wiki, CC BY-NC-SA 3.0.
+/* Manual + visible-chat Area Tasks tracker. Catalogue: RuneScape Wiki, CC BY-NC-SA 3.0.
  * Task progress uses its own storage key; no WikiSync/player API calls.
  */
 (function () {
     'use strict';
     var KEY = 'rs3qh-area-tasks-v1', PREFS = 'rs3qh-area-task-prefs-v1', PREFIX = 'RS3QH-TASKS1:';
     var catalogue = null, byPage = {}, state = load(KEY, {done:{},notes:{}}), prefs = load(PREFS,{area:'',tier:'',hide:false});
-    var undoState = null, loading = false;
+    var undoState = null, loading = false, chatReader = null, chatSeen = {}, lastDetected = '';
     if (!state.done || typeof state.done !== 'object') state.done = {};
     if (!state.notes || typeof state.notes !== 'object') state.notes = {};
     function $(id) { return document.getElementById(id); }
@@ -20,6 +20,37 @@
     function change(fn) { undoState=JSON.stringify(state);fn();save();render(); }
     function mark(task,done) { change(function(){if(done)state.done[task.page]=true;else delete state.done[task.page];}); }
     function norm(s) { return String(s).toLowerCase().replace(/[^a-z0-9]/g,''); }
+    function markChatCompletions(names) {
+        if(!catalogue)return [];
+        var tasks=allTasks(),matches=[];
+        names.forEach(function(name){
+            var key=norm(name);if(chatSeen[key])return;
+            var exact=tasks.filter(function(t){return norm(t.name)===key;});
+            // Ambiguous or unknown names are never guessed from partial text.
+            if(exact.length!==1)return;
+            chatSeen[key]=true;if(!state.done[exact[0].page])matches.push(exact[0]);
+        });
+        if(matches.length){change(function(){matches.forEach(function(t){state.done[t.page]=true;});});lastDetected='Marked '+matches.map(function(t){return t.name;}).join(', ')+' complete from chat.';}
+        return matches;
+    }
+    function chatStatus(text) { $('task-chat-status').textContent=text+(lastDetected?' '+lastDetected:''); }
+    function watchChat(force) {
+        if(!catalogue||$('view-tasks').classList.contains('hidden'))return;
+        if(!force&&prefs.watchChat===false){chatStatus('Automatic chat tracking is off.');return;}
+        if(typeof alt1==='undefined'||!alt1.permissionPixel){chatStatus('Chat tracking needs Alt1 pixel permission.');return;}
+        if(alt1.rsLinked===false){chatStatus('Link Alt1 to the game to watch chat.');return;}
+        if(!chatReader)chatReader=new AreaTaskChatReader();
+        if(chatReader.busy){chatStatus('Reading visible chat…');return;}
+        try{
+            var side=prefs.chatSide==='right'?'right':'left';
+            if(force)chatReader.lastHash=null;
+            chatReader.scan(A1lib.captureHoldFullRs(),side,function(names){
+                if($('view-tasks').classList.contains('hidden')||(!force&&prefs.watchChat===false))return;
+                markChatCompletions(names);chatStatus('Watching bottom-'+side+' chat.');
+            });
+            chatStatus(chatReader.error?'Chat reader: '+chatReader.error:chatReader.busy?'Reading visible chat…':'Watching bottom-'+side+' chat.');
+        }catch(error){chatStatus('Could not read chat: '+error.message);}
+    }
     function decode(code) {
         if(typeof code!=='string' || code.length>2000000 || code.trim().indexOf(PREFIX)!==0)throw Error('Paste an Area Tasks backup code starting with '+PREFIX);
         var value=JSON.parse(decodeURIComponent(escape(atob(code.trim().slice(PREFIX.length)))));
@@ -76,19 +107,25 @@
     function loadCatalogue() {
         if(catalogue){render();return;}if(loading)return;loading=true;$('task-list').textContent='Loading area tasks…';
         var base=location.protocol==='file:'?'https://mcgowanandrew1993.github.io/rs3-quest-helper-assist-fix/':location.href;
-        fetch(new URL('area-tasks-data.json?v=4.9',base).href).then(function(r){if(!r.ok)throw Error('Could not load tasks ('+r.status+').');return r.json();}).then(function(data){
+        fetch(new URL('area-tasks-data.json?v=4.10',base).href).then(function(r){if(!r.ok)throw Error('Could not load tasks ('+r.status+').');return r.json();}).then(function(data){
             if(!data.groups||!data.groups.length)throw Error('Task catalogue is empty.');catalogue=data;var areas=[];
             catalogue.groups.forEach(function(g){if(areas.indexOf(g.area)<0)areas.push(g.area);g.tasks.forEach(function(t){byPage[t.page]={area:g.area,tier:g.tier};});});
             areas.forEach(function(area){var option=node('option',null,area);option.value=area;$('task-area').appendChild(option);});
             if(areas.indexOf(prefs.area)<0)prefs.area='';if(!catalogue.groups.some(function(g){return (!prefs.area||g.area===prefs.area)&&g.tier===prefs.tier;}))prefs.tier='';
-            $('task-area').value=prefs.area;render();
+            $('task-area').value=prefs.area;render();watchChat(false);
         }).catch(function(error){$('task-list').replaceChildren(node('p','task-empty',error.message));var retry=node('button',null,'Try again');retry.onclick=loadCatalogue;$('task-list').appendChild(retry);}).finally(function(){loading=false;});
     }
-    $('tab-tasks').onclick=function(){window.dispatchEvent(new Event('rs3qh:open-tasks'));loadCatalogue();};
+    $('tab-tasks').onclick=function(){window.dispatchEvent(new Event('rs3qh:open-tasks'));loadCatalogue();watchChat(false);};
+    $('task-watch-chat').checked=prefs.watchChat!==false;
+    $('task-watch-chat').onchange=function(){prefs.watchChat=this.checked;savePrefs();watchChat(false);};
+    $('task-chat-side').value=prefs.chatSide==='right'?'right':'left';
+    $('task-chat-side').onchange=function(){prefs.chatSide=this.value;savePrefs();if(chatReader)chatReader.lastHash=null;watchChat(false);};
+    $('task-chat-scan').onclick=function(){watchChat(true);};
+    setInterval(function(){watchChat(false);},2500);
     $('task-search').oninput=render;
     $('task-area').onchange=function(){prefs.area=this.value;prefs.tier='';savePrefs();render();};
     $('task-hide-done').checked=!!prefs.hide;$('task-hide-done').onchange=function(){prefs.hide=this.checked;savePrefs();render();};
     $('task-export').onclick=function(){if(!catalogue)return;var field=$('task-backup-code');field.value=exportCode();field.focus();field.select();var copied=false;try{copied=document.execCommand('copy');}catch(_){}message(copied?'Task backup copied. Save it somewhere safe.':'Task backup ready. Copy the code and save it somewhere safe.');};
     $('task-import').onclick=function(){if(!catalogue)return;try{var data=decode($('task-backup-code').value),added=0;change(function(){Object.keys(data.done).forEach(function(k){if(!state.done[k]){state.done[k]=true;added++;}});Object.keys(data.notes).forEach(function(k){if(!state.notes[k])state.notes[k]=data.notes[k];});});$('task-backup-code').value='';message('Imported '+added+' additional completed tasks. Existing completion and notes were kept.');}catch(error){message(error.message);}};
-    window.AreaTaskTracker={decode:decode,exportCode:exportCode,normalise:norm};
+    window.AreaTaskTracker={decode:decode,exportCode:exportCode,normalise:norm,markChatCompletions:markChatCompletions};
 })();

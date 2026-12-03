@@ -1,10 +1,14 @@
 # RS3 Quest Helper: Assist fixes
 
-An unofficial fork of [Kiddsh9331/rs3-quest-helper](https://github.com/Kiddsh9331/rs3-quest-helper). Current patch version: **4.9**.
+An unofficial fork of [Kiddsh9331/rs3-quest-helper](https://github.com/Kiddsh9331/rs3-quest-helper). Current patch version: **4.10**.
 
 ## Changes
 
-- v4.9: add a manual Area Tasks tracker with 620 tasks across 13 areas and
+- v4.10: local OCR of visible task-completion chat messages while Area Tasks is
+  open. Exact catalogue-name matching, replay suppression, undo, left/right
+  bottom chat selection, an automatic-watch toggle and a manual Scan now button.
+
+- v4.10: add a manual Area Tasks tracker with 620 tasks across 13 areas and
   52 tiers, descriptions, requirements, wiki notes, personal notes, search,
   completion filters, confirmed whole-tier completion and undo.
 
@@ -13,7 +17,14 @@ An unofficial fork of [Kiddsh9331/rs3-quest-helper](https://github.com/Kiddsh933
 Choose **Area Tasks** beside Quests. Pick an area and difficulty, then tick
 tasks you have completed in game. **Mark tier complete** needs a second click
 and can be undone. **Hide completed** only hides your marked tasks; this version
-does not scan the game interface or call WikiSync. Quest syncing stays separate.
+does not scan achievement lists or call WikiSync. Quest syncing stays separate.
+
+**Auto-mark from chat** is on by default. Keep Area Tasks open and the game's
+chat visible in the selected bottom corner. Only a complete system message
+matching a single catalogue task is accepted. Completion popups are not needed.
+Use **Scan now** for a one-off scan or disable the toggle for manual-only
+tracking. Recognition is local; screenshots are not uploaded. The first scan
+loads the OCR worker. This reads visible recent messages, not completion history.
 
 Task progress and personal notes are saved locally. Use **Import / export task
 progress** for task backups; the existing quest backup does not contain them.
@@ -22,9 +33,9 @@ the RuneScape Wiki under CC BY-NC-SA 3.0, with source links in the tracker and
 each task's full guide. Refresh the bundled catalogue with Python's standard
 library using `python tools/build-area-tasks.py`.
 
-- v4.9: migrate quest syncing to Jagex's Adventurer's Log API, accepting its
+- v4.10: migrate quest syncing to Jagex's Adventurer's Log API, accepting its
   quest-ID map and eligibility fields; retain local completion overrides.
-- v4.9: read changed dialogue fonts with local Tesseract OCR when the original
+- v4.10: read changed dialogue fonts with local Tesseract OCR when the original
   bitmap font reader fails. Pixel-keyed results prevent stale menu evidence.
 
 - Modern dialogue-option detection when the original frame reader fails.
@@ -35,14 +46,14 @@ library using `python tools/build-area-tasks.py`.
 - Local reward OCR that also works when Alt1 caches the page under a file address.
 
 Walking, combat and item interactions remain manual. Dialogue Auto was confirmed
-in live Alt1 on the tested setup. The latest v4.9 worker fix passes browser tests
+in live Alt1 on the tested setup. The latest v4.10 worker fix passes browser tests
 from HTTP and file-backed origins, but live Alt1 confirmation is pending.
 
 ## Hosted installation
 
 Open https://mcgowanandrew1993.github.io/rs3-quest-helper-assist-fix/index.html
 in Alt1's browser and use the Add to Alt1 banner. The installed app is named
-**RS3 Quest Helper - Assist Fix** and displays **Assist Fix v4.9**.
+**RS3 Quest Helper - Assist Fix** and displays **Assist Fix v4.10**.
 No local server is required for the hosted installation.
 
 Before switching from the local app, export progress in its settings. Import

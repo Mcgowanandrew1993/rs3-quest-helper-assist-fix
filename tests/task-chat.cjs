@@ -1,0 +1,6 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');const c=vm.createContext({console});c.window=c;vm.runInContext(fs.readFileSync('area-task-chat.js','utf8'),c);const parse=s=>Array.from(c.AreaTaskChatReader.completions(s));
+assert.deepEqual(parse("[12:07:39] Congratulations! You have completed: 'Master of All I Survey' -\nClimb to the highest point in Lumbridge."),['Master of All I Survey']);
+assert.deepEqual(parse("[12:07:39] Congratulations! You have completed: 'Master of All I Survey’ - |\nClimb to the highest point in Lumbridge."),['Master of All I Survey']);
+assert.deepEqual(parse("Congratulations! You have completed: 'A Very Long Task\nName' -\nDescription."),['A Very Long Task Name']);
+for(const s of ["[12:07:39] Bob: Congratulations! You have completed: 'Master of All I Survey' -", "Clan News: Congratulations! You have completed: 'Master of All I Survey' -", "You have completed: 'Master of All I Survey' -", "Congratulations! You have completed: 'Master of All I Survey", "Congratulations! You have completed: Master of All I Survey -"]){assert.deepEqual(parse(s),[]);}
+console.log('PASS system completion, wrapped names, smart quotes; rejects player chat, news, missing prefix and truncated messages');
