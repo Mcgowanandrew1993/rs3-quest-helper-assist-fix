@@ -1,10 +1,10 @@
 # RS3 Quest Helper: Assist fixes
 
-An unofficial fork of [Kiddsh9331/rs3-quest-helper](https://github.com/Kiddsh9331/rs3-quest-helper). Current patch version: **4.12**.
+An unofficial fork of [Kiddsh9331/rs3-quest-helper](https://github.com/Kiddsh9331/rs3-quest-helper). Current patch version: **4.13**.
 
 ## Changes
 
-- v4.12: audit all 52 tier tables and 620 individual task pages after the
+- v4.13: audit all 52 tier tables and 620 individual task pages after the
   2 December 2026 update. Exclude the retired Herald the Dawn entry, leaving
   619 tasks. Its replacement is A Brief Beef; previous completion and notes
   migrate automatically and old backups map to the replacement. Clarify that
@@ -13,11 +13,11 @@ An unofficial fork of [Kiddsh9331/rs3-quest-helper](https://github.com/Kiddsh933
   instead of trusting aggregate table membership. Use
   `python tools/build-area-tasks.py --refresh` to bypass the build cache.
 
-- v4.12: local OCR of visible task-completion chat messages while Area Tasks is
+- v4.13: local OCR of visible task-completion chat messages while Area Tasks is
   open. Exact catalogue-name matching, replay suppression, undo, left/right
   bottom chat selection, an automatic-watch toggle and a manual Scan now button.
 
-- v4.12: add a manual Area Tasks tracker with 620 tasks across 13 areas and
+- v4.13: add a manual Area Tasks tracker with 620 tasks across 13 areas and
   52 tiers, descriptions, requirements, wiki notes, personal notes, search,
   completion filters, confirmed whole-tier completion and undo.
 
@@ -42,9 +42,9 @@ the RuneScape Wiki under CC BY-NC-SA 3.0, with source links in the tracker and
 each task's full guide. Refresh the bundled catalogue with Python's standard
 library using `python tools/build-area-tasks.py`.
 
-- v4.12: migrate quest syncing to Jagex's Adventurer's Log API, accepting its
+- v4.13: migrate quest syncing to Jagex's Adventurer's Log API, accepting its
   quest-ID map and eligibility fields; retain local completion overrides.
-- v4.12: read changed dialogue fonts with local Tesseract OCR when the original
+- v4.13: read changed dialogue fonts with local Tesseract OCR when the original
   bitmap font reader fails. Pixel-keyed results prevent stale menu evidence.
 
 - Modern dialogue-option detection when the original frame reader fails.
@@ -55,14 +55,14 @@ library using `python tools/build-area-tasks.py`.
 - Local reward OCR that also works when Alt1 caches the page under a file address.
 
 Walking, combat and item interactions remain manual. Dialogue Auto was confirmed
-in live Alt1 on the tested setup. The latest v4.12 worker fix passes browser tests
+in live Alt1 on the tested setup. The latest v4.13 worker fix passes browser tests
 from HTTP and file-backed origins, but live Alt1 confirmation is pending.
 
 ## Hosted installation
 
 Open https://mcgowanandrew1993.github.io/rs3-quest-helper-assist-fix/index.html
 in Alt1's browser and use the Add to Alt1 banner. The installed app is named
-**RS3 Quest Helper - Assist Fix** and displays **Assist Fix v4.12**.
+**RS3 Quest Helper - Assist Fix** and displays **Assist Fix v4.13**.
 No local server is required for the hosted installation.
 
 Before switching from the local app, export progress in its settings. Import
@@ -100,3 +100,5 @@ a new licence to upstream code; component-specific notices continue to apply.
 
 See [CHANGES.md](CHANGES.md) for the patch history and [tests](tests/README.md)
 for the regression checks.
+
+Area Tasks v4.13: Lumbridge location groups, NPC directions and in-helper wiki information. Requirements badges compare structured wiki levels/quests with the combined Jagex player-data sync. Unknown, alternative and boost conditions remain explicitly unconfirmed. Use Quests → Sync to refresh levels and quests. Task progress and notes remain separate.

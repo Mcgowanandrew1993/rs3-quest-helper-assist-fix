@@ -1,0 +1,290 @@
+{
+  "area": "Lumbridge",
+  "updated": "2026-12-03",
+  "description": "A location-grouped loop from Lumbridge Castle. Gather required items first; individual task requirements still apply.",
+  "groups": [
+    {
+      "id": "castle",
+      "name": "Lumbridge Castle",
+      "page": "Lumbridge Castle",
+      "where": "Inside the castle and on its roof. Roof tasks use the ladder outside the bank on the roof.",
+      "tasks": [
+        "Master of All I Survey",
+        "Raise the Roof",
+        "Hail to the Duke, Baby",
+        "Always Be Prepared",
+        "A Meal Fit For a Duke",
+        "Have Your Cake and Eat It",
+        "Willow the Wisp of Smoke",
+        "Are Yew As Fired Up As I Am?",
+        "Ease of Access"
+      ]
+    },
+    {
+      "id": "church",
+      "name": "Castle courtyard & church",
+      "page": "Lumbridge Church",
+      "where": "East of Lumbridge Castle. The church contains Father Aereck, the altar and organ; climb its stairs for the bell.",
+      "tasks": [
+        "Sage Advice",
+        "A Grave Consideration",
+        "Tinkle the Ivories",
+        "Ring My Bell",
+        "Bless Is More",
+        "Gods, Give Me Strength"
+      ]
+    },
+    {
+      "id": "town",
+      "name": "Lumbridge town & market",
+      "page": "Lumbridge",
+      "where": "The shops and services north of the castle, west of the River Lum.",
+      "tasks": [
+        "Doom!",
+        "Window Shopping",
+        "The Fruit of the Sea",
+        "Belter of a Smelter",
+        "One Day, You Shall Be a Fork",
+        "Made to Order",
+        "Building Up Strength"
+      ]
+    },
+    {
+      "id": "farm",
+      "name": "Fred’s farm",
+      "page": "Fred the Farmer",
+      "where": "North-west of Lumbridge, south-east of the windmill. Fred’s farmhouse is east of the sheep pen.",
+      "tasks": [
+        "Wait, That's Not a Sheep"
+      ]
+    },
+    {
+      "id": "mill",
+      "name": "Mill Lane Mill & north cow field",
+      "page": "Mill Lane Mill",
+      "where": "North-west of Lumbridge. Beefy Bill is in the cow field north of the windmill.",
+      "tasks": [
+        "Grinding My Gears",
+        "Where's The Beef?"
+      ]
+    },
+    {
+      "id": "clay",
+      "name": "Draynor clay mine",
+      "page": "Draynor mine",
+      "where": "North-east of the Draynor lodestone and south-east of Draynor Manor.",
+      "tasks": [
+        "Clay More"
+      ]
+    },
+    {
+      "id": "manor",
+      "name": "Draynor Manor",
+      "page": "Draynor Manor",
+      "where": "Enter the grounds of Draynor Manor, north of Draynor Village.",
+      "tasks": [
+        "In the Countyard"
+      ]
+    },
+    {
+      "id": "draynor",
+      "name": "Draynor Village",
+      "page": "Draynor Village",
+      "where": "The market, bank and nearby houses. The pottery oven and wheel are in the northernmost house.",
+      "tasks": [
+        "Beware of Pigzilla",
+        "The Rules of Engagement",
+        "Money Down the Drayn",
+        "Klept-Old-Man-ia",
+        "Eye on the Prize",
+        "Morgan the Merrier",
+        "Just Add Water",
+        "Very Potter",
+        "Hotpot",
+        "Artisan Crafting"
+      ]
+    },
+    {
+      "id": "sewers",
+      "name": "Draynor jailhouse sewers",
+      "page": "Draynor Sewers",
+      "where": "Enter the sewers beneath the jailhouse east of Draynor Village; the anvil is underground.",
+      "tasks": [
+        "Draaaaaiiiiiins...",
+        "Steel Justice",
+        "A Body in the Sewers"
+      ]
+    },
+    {
+      "id": "tower",
+      "name": "Wizards’ Tower",
+      "page": "Wizards' Tower",
+      "where": "On the island south of Draynor Village; cross the bridge to reach the tower.",
+      "tasks": [
+        "Tower Power",
+        "Come In Here and Say That",
+        "What Is This Place?"
+      ]
+    },
+    {
+      "id": "swmine",
+      "name": "South-west swamp mine",
+      "page": "Lumbridge south-west mine",
+      "where": "The mining site at the south-west edge of Lumbridge Swamp.",
+      "tasks": [
+        "Iron On",
+        "Everybody Loves Coal!"
+      ]
+    },
+    {
+      "id": "swamp",
+      "name": "Lumbridge Swamp & Water Altar",
+      "page": "Lumbridge Swamp",
+      "where": "South of Lumbridge Castle. The Water Altar, Zanaris shed and Father Urhney’s shack are separate stops within the swamp.",
+      "tasks": [
+        "Nowt Tool Look At",
+        "You Doity Rat",
+        "It Was Dead Already!",
+        "Camping Trip",
+        "Ratatouille",
+        "Slippery When Wet",
+        "I Can't Hear Dead People",
+        "Not Waving But Drowning"
+      ]
+    },
+    {
+      "id": "coast",
+      "name": "South-east swamp coast",
+      "page": "Lumbridge south-east mine",
+      "where": "The south-east corner of Lumbridge Swamp, with copper rocks and coastal shrimp fishing spots.",
+      "tasks": [
+        "Take Your Pick",
+        "Shrimpin' Ain't Easy"
+      ]
+    },
+    {
+      "id": "river",
+      "name": "River Lum & east cow field",
+      "page": "River Lum",
+      "where": "East of Lumbridge Castle. The A Brief Beef task requires the cow field east of the river, not the field north of the castle.",
+      "tasks": [
+        "And It Was THIS Big!",
+        "Lovely With a Squeeze of Lemon",
+        "Weeping Willow",
+        "A Brief Beef",
+        "Blast and Hellfire"
+      ]
+    },
+    {
+      "id": "alkharid",
+      "name": "Al Kharid gate & mine",
+      "page": "Al Kharid",
+      "where": "Cross from Lumbridge through Al Kharid’s west gate. The silver mine is north of Al Kharid.",
+      "tasks": [
+        "Docking Out",
+        "Hi Ho, Silver"
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "name": "Duke Horacio",
+      "page": "Duke Horacio",
+      "where": "Upstairs in Lumbridge Castle, one floor above ground level.",
+      "tasks": [
+        "Hail to the Duke, Baby",
+        "Always Be Prepared"
+      ]
+    },
+    {
+      "name": "Doomsayer",
+      "page": "Doomsayer",
+      "where": "On a box north of the Lumbridge lodestone.",
+      "tasks": [
+        "Doom!"
+      ]
+    },
+    {
+      "name": "Lumbridge Sage",
+      "page": "Lumbridge Sage",
+      "where": "Just east of Lumbridge Castle, in front of the church.",
+      "tasks": [
+        "Sage Advice"
+      ]
+    },
+    {
+      "name": "Father Aereck",
+      "page": "Father Aereck",
+      "where": "Inside Lumbridge Church, east of the castle.",
+      "tasks": [
+        "A Grave Consideration",
+        "Bless Is More"
+      ]
+    },
+    {
+      "name": "Fred the Farmer",
+      "page": "Fred the Farmer",
+      "where": "In the farmhouse north-west of Lumbridge, east of the sheep pen and south-east of the windmill.",
+      "tasks": [
+        "Wait, That's Not a Sheep"
+      ]
+    },
+    {
+      "name": "Hank",
+      "page": "Hank",
+      "where": "In Lumbridge Fishing Supplies, next to Lumbridge Market.",
+      "tasks": [
+        "The Fruit of the Sea"
+      ]
+    },
+    {
+      "name": "Morgan",
+      "page": "Morgan",
+      "where": "In his house in Draynor Village, north of the market.",
+      "tasks": [
+        "Morgan the Merrier"
+      ]
+    },
+    {
+      "name": "Town crier",
+      "page": "Town crier",
+      "where": "In Draynor Village. Use the Draynor town crier for this task.",
+      "tasks": [
+        "The Rules of Engagement"
+      ]
+    },
+    {
+      "name": "Wise Old Man",
+      "page": "Wise Old Man",
+      "where": "On the ground floor of the house just north of Draynor bank. His telescope is one floor upstairs.",
+      "tasks": [
+        "Klept-Old-Man-ia",
+        "Eye on the Prize"
+      ]
+    },
+    {
+      "name": "Father Urhney",
+      "page": "Father Urhney",
+      "where": "In his shack in Lumbridge Swamp, south of the Zanaris shed.",
+      "tasks": [
+        "I Can't Hear Dead People"
+      ]
+    },
+    {
+      "name": "Archmage Sedridor",
+      "page": "Archmage Sedridor",
+      "where": "At his desk on the south side of the Wizards’ Tower, two floors above ground level.",
+      "tasks": [
+        "What Is This Place?"
+      ]
+    },
+    {
+      "name": "Beefy Bill",
+      "page": "Beefy Bill",
+      "where": "In the cow field north of the Lumbridge windmill. Talk to him or use an item on him to bank it.",
+      "tasks": [
+        "Where's The Beef?"
+      ]
+    }
+  ]
+}

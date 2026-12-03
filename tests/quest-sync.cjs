@@ -4,3 +4,5 @@ assert.equal(parse('Title: \n\nMarkdown Content:\n'+JSON.stringify(modern)).stat
 assert.equal(parse(JSON.stringify({quests:[{title:"Cook's Assistant",status:'COMPLETED',userEligible:true}]})).eligible.cooksassistant,true);
 for(const data of [{error:'PLAYER_NOT_FOUND'},{quests:{}},{quests:{1:{title:'Bad',status:'BROKEN'}}}])assert.equal(parse(JSON.stringify(data)),null);
 console.log('PASS new quest-ID map, eligibility, old arrays, proxy-wrapped import and invalid/error payloads');
+
+const skills=parse(JSON.stringify({skills:{hitpoints:{level:33},runecraft:{level:21}},quests:modern.quests}));assert.equal(skills.skills.constitution,33);assert.equal(skills.skills.runecrafting,21);assert.equal(parse('Markdown Content:\n'+JSON.stringify({skills:{attack:{level:40}},quests:modern.quests})).skills.attack,40);console.log('PASS combined skill/quest payload and skill aliases');

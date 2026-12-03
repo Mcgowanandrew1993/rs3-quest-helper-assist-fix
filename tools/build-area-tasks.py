@@ -13,6 +13,11 @@ class Node:
                 yield from c.find(tag,attr)
     def text(self):
         if self.tag in ('script','style','sup'): return ''
+        if 'floornumber' in self.attrs.get('class','').split() and self.attrs.get('data-sort-value','').isdigit():
+            floor=int(self.attrs['data-sort-value'])-1
+            if floor==0:return 'ground floor'
+            ordinal={1:'first',2:'second',3:'third'}.get(floor,str(floor))
+            return f'{ordinal} floor ({floor} above ground level)'
         out=''.join(c.text() if isinstance(c,Node) else c for c in self.children)
         return out+ ('\n' if self.tag in ('p','li','br','tr','div') else '')
 class Tree(HTMLParser):
@@ -55,6 +60,23 @@ def build(page):
         assert headers and len(cells)==len(headers),(page,len(cells),headers)
         fields=dict(zip(headers,cells));name=fields['name'];link=next(name.find('a'))
         task={'id':row.attrs['data-rowid'],'name':clean(name.text()),'page':urllib.parse.unquote(link.attrs['href'][3:]).replace('_',' '),'description':clean(fields['description'].text()),'requirements':clean(fields['requirements'].text()),'notes':clean(fields['notes'].text())}
+        req=fields['requirements']
+        checks=[]
+        for entry in req.find(attr=lambda a:'skillreq' in a.get('class','').split()):
+            checks.append({'kind':'skill','name':entry.attrs.get('data-skill',''),'level':int(entry.attrs.get('data-level','0'))})
+        for entry in req.find(attr=lambda a:'achievement-req-quest' in a.get('class','').split()):
+            checks.append({'kind':'quest','name':entry.attrs.get('data-quest','')})
+        # Complex alternatives and untracked conditions must not be presented as blockers.
+        task['requirementChecks']=checks
+        task['requirementsComplex']=bool(list(req.find(attr=lambda a:any(c in a.get('class','').split() for c in ('achievement-req-or','achievement-req-intangible','achievement-req-achievement'))))) or '[B]' in task['requirements'] or 'boostable' in task['requirements'].lower() and '[B]' in req.text()
+        references=[]
+        for cell in (fields['description'],fields['notes']):
+            for ref in cell.find('a'):
+                href=ref.attrs.get('href','')
+                if not href.startswith('/w/') or ':' in href:continue
+                title=urllib.parse.unquote(href[3:]).split('#')[0].replace('_',' ')
+                if title and title not in references:references.append(title)
+        task['references']=references
         assert task['name'] and task['description'], task
         tasks.append(task)
     assert tasks,page
@@ -109,6 +131,19 @@ replacements={}
 for old in removed:
     candidates=[t for t in active_tasks if t['id']==old['id']]
     if len(candidates)==1:replacements[old['page']]=candidates[0]['page']
+location_file=pathlib.Path(__file__).with_name('area-task-locations.json')
+if location_file.exists():
+    route=json.loads(location_file.read_text(encoding='utf8'))
+    task_by_page={t['page']:t for t in active_tasks}
+    for order,group in enumerate(route['groups']):
+        for page in group['tasks']:
+            assert page in task_by_page,('Location target missing',page)
+            task_by_page[page]['location']={k:group[k] for k in ('id','name','page','where')}
+            task_by_page[page]['location'].update(area=route['area'],order=order)
+    for npc in route['npcs']:
+        for page in npc['tasks']:
+            assert page in task_by_page,('NPC target missing',page)
+            task_by_page[page].setdefault('npcs',[]).append({k:npc[k] for k in ('name','page','where')})
 ids=[t['page'] for g in groups for t in g['tasks']];assert len(ids)==len(set(ids)), 'Duplicate task pages'
 result={'updated':datetime.date.today().isoformat(),'source':'https://runescape.wiki/w/Area_Tasks_achievements','license':'CC BY-NC-SA 3.0','replacements':replacements,'excludedRemovedTasks':[t['page'] for t in removed],'verifiedTaskPages':len(raw_pages),'groups':groups}
 out=pathlib.Path(__file__).resolve().parent.parent/'area-tasks-data.json';out.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')),encoding='utf8')

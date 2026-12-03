@@ -18,8 +18,8 @@
 	var GUIDE_CACHE_MAX = 50;
 	var OVERLAY_REFRESH_MS = 10000; // Alt1 overlays expire; repaint every 10s.
 
-	var RM_URL = "https://secure.runescape.com/m=adventurers-log/api/v1/playerQuests/";
-	var RM_CACHE_KEY = "rs3qh-rm-v3";
+	var RM_URL = "https://secure.runescape.com/m=adventurers-log/api/v1/playerData/";
+	var RM_CACHE_KEY = "rs3qh-rm-v4";
 	var RM_TTL_MS = 30 * 60 * 1000;
 	var ORDER_CACHE_KEY = "rs3qh-order-v1";
 	var ORDER_TTL_MS = 7 * 24 * 3600 * 1000;
@@ -34,6 +34,7 @@
 	var flatSteps = [];     // steps flattened across sections, in order
 	var progress = load(PROGRESS_KEY, {});
 	var prefs = load(PREFS_KEY, { rsn: "", hideDone: false, sort: "az" });
+	var rmSkills = null;
 	var rmStatuses = null;  // { normalised quest name: "COMPLETED" | "STARTED" | "NOT_STARTED" }
 	var rmEligible = null;  // { normalised quest name: true when requirements are met }
 	var optimalRank = null; // { normalised quest name: position in progression guide }
@@ -232,7 +233,7 @@
 		} catch (e) {
 			// Some proxies wrap the payload in metadata — dig the quests
 			// object out of the body.
-			var s = text.indexOf('{"quests"');
+			var s = text.indexOf('{', text.indexOf('Markdown Content:') + 1);
 			if (s === -1) return null;
 			var depth = 0, e2 = -1;
 			for (var i = s; i < text.length; i++) {
@@ -249,7 +250,8 @@
 		if (!data || !data.quests || typeof data.quests !== "object") return null;
 		var quests = Array.isArray(data.quests) ? data.quests : Object.keys(data.quests).map(function (id) { return data.quests[id]; });
 		if (!quests.length) return null;
-		var statuses = {}, eligible = {};
+		var statuses = {}, eligible = {}, skills = {};
+		Object.keys(data.skills || {}).forEach(function(k){ var v=data.skills[k]; if(v && Number.isFinite(Number(v.level))) skills[normName(k === "hitpoints" ? "Constitution" : k === "runecraft" ? "Runecrafting" : k)] = Number(v.level); });
 		quests.forEach(function (q) {
 			if (!q || typeof q.title !== "string" || ["COMPLETED", "STARTED", "NOT_STARTED"].indexOf(q.status) === -1) return;
 			var key = normName(q.title);
@@ -258,14 +260,14 @@
 			// eligibility never has to be guessed from skill/quest reqs.
 			eligible[key] = q.eligible === true || q.userEligible === true;
 		});
-		return Object.keys(statuses).length ? { statuses: statuses, eligible: eligible } : null;
+		return Object.keys(statuses).length ? { statuses: statuses, eligible: eligible, skills: skills } : null;
 	}
 
 	// Jagex sends no CORS headers, so a direct request only works in
 	// permissive environments. Fall back through public CORS proxies; the
 	// only thing sent is the (public) player name.
 	function rmUrls(name) {
-		var direct = RM_URL + encodeURIComponent(name);
+		var direct = RM_URL + encodeURIComponent(name) + "?includeQuests=true&includeSkills=true";
 		return [
 			direct,
 			"https://r.jina.ai/" + direct
@@ -275,7 +277,7 @@
 	function fetchRuneMetrics(name, force, cb, errcb) {
 		var cached = load(RM_CACHE_KEY, null);
 		if (!force && cached && cached.name === name && Date.now() - cached.ts < RM_TTL_MS) {
-			cb({ statuses: cached.statuses, eligible: cached.eligible || null });
+			cb({ statuses: cached.statuses, eligible: cached.eligible || null, skills: cached.skills || {} });
 			return;
 		}
 		var urls = rmUrls(name);
@@ -291,7 +293,7 @@
 				var parsed = parseRmPayload(xhr.responseText);
 				if (parsed) {
 					store(RM_CACHE_KEY, { ts: Date.now(), name: name,
-						statuses: parsed.statuses, eligible: parsed.eligible });
+						statuses: parsed.statuses, eligible: parsed.eligible, skills: parsed.skills || {} });
 					cb(parsed);
 				} else {
 					attempt(i + 1);
@@ -2358,7 +2360,7 @@
 				setAssistStatus("Assist: any option works on this screen — pick whichever you like.");
 			} else if (allMatches.length) {
 				drawOptionBoxes(allMatches, pos, img);
-				setAssistStatus((dialogReader.usingButtonFallback ? "Assist: button fallback v4.12 — highlighted \"" : "Assist: highlighted \"") +
+				setAssistStatus((dialogReader.usingButtonFallback ? "Assist: button fallback v4.13 — highlighted \"" : "Assist: highlighted \"") +
 					(allMatches[0].text || ("option " + (dlg.opts.indexOf(allMatches[0]) + 1))) + "\"" +
 					(matchedTarget.subIndex !== null ? " (sub-step)" : ""));
 			} else {
@@ -3611,6 +3613,8 @@
 	function applyRmStatuses(parsed, name, how) {
 		rmStatuses = parsed.statuses;
 		rmEligible = parsed.eligible || null;
+		rmSkills = parsed.skills || {};
+		window.dispatchEvent(new Event("rs3qh:player-sync"));
 		var done = 0;
 		Object.keys(rmStatuses).forEach(function (k) { if (rmStatuses[k] === "COMPLETED") done++; });
 		setStatus("sync-status", (how || "Synced") + ": " + done + " quests completed on " + name + ".");
@@ -3632,7 +3636,7 @@
 		}, function (msg) {
 			setStatus("sync-status", msg);
 			// Offer the always-works manual path.
-			document.getElementById("rm-open").href = RM_URL + encodeURIComponent(name);
+			document.getElementById("rm-open").href = RM_URL + encodeURIComponent(name) + "?includeQuests=true&includeSkills=true";
 			show("rm-import", true);
 		});
 	}
@@ -3730,7 +3734,7 @@
 				return;
 			}
 			store(RM_CACHE_KEY, { ts: Date.now(), name: name,
-				statuses: parsed.statuses, eligible: parsed.eligible });
+				statuses: parsed.statuses, eligible: parsed.eligible, skills: parsed.skills || {} });
 			document.getElementById("rm-json").value = "";
 			applyRmStatuses(parsed, name, "Imported");
 		});
@@ -4093,6 +4097,7 @@
 			if (rmCached && rmCached.name === prefs.rsn) {
 				rmStatuses = rmCached.statuses;
 				rmEligible = rmCached.eligible || null;
+				rmSkills = rmCached.skills || {};
 			}
 			loadSortData();
 			renderList();
@@ -4116,6 +4121,7 @@
 
 	// Debug/test hook (also handy in Alt1's dev console).
 	window.__rs3qh = {
+		showEntityInfo: showEntityInfo,
 		matchOptions: matchOptions,
 		parseQuickGuide: parseQuickGuide,
 		convoObserve: convoObserve,
@@ -4135,6 +4141,7 @@
 		autoTickBlockedBySubs: autoTickBlockedBySubs,
 		normName: normName,
 		parseRmPayload: parseRmPayload,
+		playerProgress: function(){ return {quests:rmStatuses || {}, skills:rmSkills || {}, name:prefs.rsn || ""}; },
 		canDoNow: canDoNow,
 		testOverlayCard: function (withSubs) {
 			var gsave = guide, fsave = flatSteps, testTitle = "__rs3qh_overlay_test__";

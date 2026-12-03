@@ -859,3 +859,12 @@ button.active {
 .task-chat-tools select { min-width:0; background:var(--panel-2); color:var(--text); border:1px solid var(--border); padding:3px; font:inherit; }
 .task-chat-tools button { padding:3px 6px; font-size:11px; }
 .task-chat-status { color:var(--muted); font-size:11px; margin-top:5px; line-height:1.45; height:2.9em; min-height:2.9em; max-height:2.9em; overflow:hidden; overflow-wrap:anywhere; }
+.task-order-row { display:flex; align-items:center; gap:6px; margin-top:6px; color:var(--muted); font-size:12px; }
+.task-order-row select { background:var(--panel-2); color:var(--text); border:1px solid var(--border); padding:3px 5px; font:inherit; }
+.task-route-note,.task-location-intro { font-size:12px; color:var(--muted); margin:4px 0 8px; }
+.task-where { margin:6px 0 8px 21px; font-size:12px; color:var(--text); }
+.task-info-link { border:0; padding:0; background:transparent; color:var(--gold); text-decoration:underline; font:inherit; cursor:pointer; }
+.task-reference-links { display:flex; flex-wrap:wrap; gap:5px 10px; }
+.task-tier-chip { display:inline-block; margin:0 0 6px 21px; padding:1px 5px; font-size:10px; color:var(--muted); border:1px solid var(--border); border-radius:3px; }
+
+.task-requirements{font-size:11px;margin:5px 0}.task-requirements-met{color:#a6d778}.task-requirements-unmet{color:#ffaaa0}.task-requirements-unknown{color:#d7c88d}
