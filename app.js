@@ -18,8 +18,8 @@
 	var GUIDE_CACHE_MAX = 50;
 	var OVERLAY_REFRESH_MS = 10000; // Alt1 overlays expire; repaint every 10s.
 
-	var RM_URL = "https://apps.runescape.com/runemetrics/quests?user=";
-	var RM_CACHE_KEY = "rs3qh-rm-v2";
+	var RM_URL = "https://secure.runescape.com/m=adventurers-log/api/v1/playerQuests/";
+	var RM_CACHE_KEY = "rs3qh-rm-v3";
 	var RM_TTL_MS = 30 * 60 * 1000;
 	var ORDER_CACHE_KEY = "rs3qh-order-v1";
 	var ORDER_TTL_MS = 7 * 24 * 3600 * 1000;
@@ -223,7 +223,7 @@
 			.replace(/[^a-z0-9]+/g, "");
 	}
 
-	// Parse a RuneMetrics quests payload into a normalised status map, or
+	// Accept both Adventurer's Log ID maps and older RuneMetrics arrays.
 	// return null when it does not look like quest data.
 	function parseRmPayload(text) {
 		var data;
@@ -246,29 +246,29 @@
 				return null;
 			}
 		}
-		if (!data || !data.quests || !data.quests.length) return null;
+		if (!data || !data.quests || typeof data.quests !== "object") return null;
+		var quests = Array.isArray(data.quests) ? data.quests : Object.keys(data.quests).map(function (id) { return data.quests[id]; });
+		if (!quests.length) return null;
 		var statuses = {}, eligible = {};
-		data.quests.forEach(function (q) {
+		quests.forEach(function (q) {
+			if (!q || typeof q.title !== "string" || ["COMPLETED", "STARTED", "NOT_STARTED"].indexOf(q.status) === -1) return;
 			var key = normName(q.title);
 			statuses[key] = q.status;
 			// userEligible is Jagex's own "meets the requirements" flag, so
 			// eligibility never has to be guessed from skill/quest reqs.
-			eligible[key] = q.userEligible === true;
+			eligible[key] = q.eligible === true || q.userEligible === true;
 		});
-		return { statuses: statuses, eligible: eligible };
+		return Object.keys(statuses).length ? { statuses: statuses, eligible: eligible } : null;
 	}
 
-	// RuneMetrics sends no CORS headers, so a direct request only works in
+	// Jagex sends no CORS headers, so a direct request only works in
 	// permissive environments. Fall back through public CORS proxies; the
 	// only thing sent is the (public) player name.
 	function rmUrls(name) {
 		var direct = RM_URL + encodeURIComponent(name);
 		return [
 			direct,
-			"https://corsproxy.io/?url=" + encodeURIComponent(direct),
-			"https://proxy.corsfix.com/?" + direct,
-			"https://r.jina.ai/" + direct,
-			"https://api.allorigins.win/raw?url=" + encodeURIComponent(direct)
+			"https://r.jina.ai/" + direct
 		];
 	}
 
@@ -281,7 +281,7 @@
 		var urls = rmUrls(name);
 		(function attempt(i) {
 			if (i >= urls.length) {
-				errcb("Could not reach RuneMetrics directly or via a proxy. Use \"Import manually\" below — that always works.");
+				errcb("Could not reach Jagex quest data directly or via a proxy. Use \"Import manually\" below to copy data from Jagex.");
 				return;
 			}
 			var xhr = new XMLHttpRequest();
@@ -293,9 +293,6 @@
 					store(RM_CACHE_KEY, { ts: Date.now(), name: name,
 						statuses: parsed.statuses, eligible: parsed.eligible });
 					cb(parsed);
-				} else if (i === 0 && xhr.status === 200) {
-					// Direct request answered but without quests: private profile.
-					errcb("RuneMetrics returned no quests — is the profile set to private? (RuneMetrics settings in game)");
 				} else {
 					attempt(i + 1);
 				}
@@ -2009,6 +2006,10 @@
 				current && !assistTargets(current, function (k) { return isSubDone(current, k); }).length ?
 				"This step has no listed dialogue choices; advance it manually." : fallbackAuto.summary();
 			if (completionReader && completionReader.error) evidence.textContent += " | " + completionReader.error;
+			if (typeof QuestDialogText !== "undefined") {
+				if (QuestDialogText.pending) evidence.textContent += " | Reading updated dialogue text…";
+				if (QuestDialogText.error) evidence.textContent += " | " + QuestDialogText.error;
+			}
 		}
 	}
 
@@ -2357,7 +2358,7 @@
 				setAssistStatus("Assist: any option works on this screen — pick whichever you like.");
 			} else if (allMatches.length) {
 				drawOptionBoxes(allMatches, pos, img);
-				setAssistStatus((dialogReader.usingButtonFallback ? "Assist: button fallback v4.5 — highlighted \"" : "Assist: highlighted \"") +
+				setAssistStatus((dialogReader.usingButtonFallback ? "Assist: button fallback v4.6 — highlighted \"" : "Assist: highlighted \"") +
 					(allMatches[0].text || ("option " + (dlg.opts.indexOf(allMatches[0]) + 1))) + "\"" +
 					(matchedTarget.subIndex !== null ? " (sub-step)" : ""));
 			} else {
@@ -3165,7 +3166,7 @@
 		// RuneMetrics sync — say so rather than silently showing everything.
 		if (prefs.eligibleOnly && !rmEligible) {
 			main.appendChild(el("div", "status",
-				"\"Can do now\" needs your RuneMetrics data — enter your name above and hit Sync."));
+				"\"Can do now\" needs your Jagex quest data — enter your name above and hit Sync."));
 		}
 		if (!shown) {
 			main.appendChild(el("div", "status", filter ? "No quests match \"" + filter + "\"." :
@@ -3710,7 +3711,7 @@
 			var name = rsnInput.value.trim() || prefs.rsn || "manual import";
 			var parsed = parseRmPayload(document.getElementById("rm-json").value.trim());
 			if (!parsed) {
-				setStatus("sync-status", "That text does not look like RuneMetrics quest data — copy the whole page, starting with {\"quests\":[");
+				setStatus("sync-status", "That text does not look like Jagex quest data — copy the whole JSON response.");
 				return;
 			}
 			store(RM_CACHE_KEY, { ts: Date.now(), name: name,

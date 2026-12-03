@@ -4,10 +4,10 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>RS3 Quest Helper</title>
-	<link rel="stylesheet" href="style.css?v=4.5">
+	<link rel="stylesheet" href="style.css?v=4.6">
 </head>
 <body>
-	<div class="build-strip"><span>Assist Fix v4.5</span><button id="refresh-test-app" type="button">Reload update</button></div>
+	<div class="build-strip"><span>Assist Fix v4.6</span><button id="refresh-test-app" type="button">Reload update</button></div>
 	<div id="alt1-banner" class="banner hidden">
 		Not running inside Alt1.
 		<a id="addtoalt1" href="#">Click here to add this app to Alt1</a>
@@ -20,10 +20,10 @@
 			<button id="btn-settings-home" title="Settings">&#9881;</button>
 		</header>
 		<div class="home-tools">
-			<input id="rsn" type="text" placeholder="RuneScape name" autocomplete="off" title="Your in-game name, used to fetch quest completion from RuneMetrics">
-			<button id="btn-sync" title="Fetch your quest statuses from RuneMetrics (profile must not be private)">Sync</button>
+			<input id="rsn" type="text" placeholder="RuneScape name" autocomplete="off" title="Your in-game name, used to fetch quest completion from Jagex">
+			<button id="btn-sync" title="Fetch your quest statuses from Jagex Adventurers Log">Sync</button>
 			<label title="Hide quests you have completed in game"><input type="checkbox" id="hide-done"> Hide done</label>
-			<label title="Only quests you meet the requirements for and have not finished. Uses RuneMetrics, so sync your name first."><input type="checkbox" id="eligible-only"> Can do now</label>
+			<label title="Only quests you meet the requirements for and have not finished. Uses Jagex, so sync your name first."><input type="checkbox" id="eligible-only"> Can do now</label>
 			<select id="sort-mode" title="Sort order">
 				<option value="az">A&ndash;Z</option>
 				<option value="optimal">Optimal order</option>
@@ -33,7 +33,7 @@
 		<div id="sync-status" class="status hidden"></div>
 		<div id="rm-import" class="rm-import hidden">
 			<div>
-				<a id="rm-open" href="#" target="_blank">1. Open your RuneMetrics data</a>
+				<a id="rm-open" href="#" target="_blank">1. Open your Jagex quest data</a>
 				<span> — copy the whole page (Ctrl+A, Ctrl+C), paste it below, then Import.</span>
 			</div>
 			<textarea id="rm-json" rows="3" placeholder='Paste the {"quests":[...]} text here'></textarea>
@@ -191,13 +191,14 @@
 	<script src="libs/dialog.js"></script>
 	<script src="libs/chatbox.js"></script>
 	<script src="libs/font_digits.js"></script>
-	<script src="dialog-frame.js?v=4.5"></script>
-<script src="fallback-auto.js?v=4.5"></script>
-<script src="dialog-fallback.js?v=4.5"></script>
+	<script src="dialog-frame.js?v=4.6"></script>
+<script src="fallback-auto.js?v=4.6"></script>
+<script src="dialog-fallback.js?v=4.6"></script>
 <script src="ocr/tesseract.min.js"></script>
-<script src="completion-frame.js?v=4.5"></script>
-<script src="quest-completion.js?v=4.5"></script>
-<script src="app.js?v=4.5"></script>
+<script src="dialog-text.js?v=4.6"></script>
+<script src="completion-frame.js?v=4.6"></script>
+<script src="quest-completion.js?v=4.6"></script>
+<script src="app.js?v=4.6"></script>
 </body>
 </html>
 

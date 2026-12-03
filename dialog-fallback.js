@@ -112,7 +112,6 @@
             var gap = rows[1].y - rows[0].y;
             if (rows.some(function (r, i) { return i && Math.abs(r.y - rows[i - 1].y - gap) > 2; })) continue;
             var opts = this.readOptions(img, rows);
-            if (opts.length !== rows.length || opts.some(function (o) { return !o.text || o.text.trim().length < 2; })) continue;
             // Bound the buttons themselves, without assuming window width.
             var scanX = rows[0].x, scanY = rows[0].y;
             var data = img.toData(scanX, scanY, Math.min(710, img.x + img.width - scanX),
@@ -127,6 +126,17 @@
                 }
                 right = Math.max(right, lastDark + 6);
             });
+            if (!opts || opts.length !== rows.length || opts.some(function (o) { return !o.text || o.text.trim().length < 2; })) {
+                opts = typeof QuestDialogText !== "undefined" ? QuestDialogText.read(img, rows, right) : null;
+                if (!opts) {
+                    this.pos = { x: rows[0].x, y: rows[0].y, width: right - rows[0].x,
+                        height: rows[rows.length - 1].y - rows[0].y + 18, legacy: false };
+                    this.usingButtonFallback = true;
+                    this.fallbackKind = "unknown";
+                    this.fallbackResult = { title: "", text: null, opts: null };
+                    return this.pos;
+                }
+            }
             var left = Math.max(img.x, rows[0].x - 5);
             var top = Math.max(img.y, rows[0].y - 20);
             this.pos = { x: left, y: top, width: Math.min(right, img.x + img.width) - left,
