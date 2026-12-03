@@ -111,11 +111,15 @@
             if (rows.length < 2 || rows.length > 5) continue;
             var gap = rows[1].y - rows[0].y;
             if (rows.some(function (r, i) { return i && Math.abs(r.y - rows[i - 1].y - gap) > 2; })) continue;
-            var opts = this.readOptions(img, rows);
             // Bound the buttons themselves, without assuming window width.
             var scanX = rows[0].x, scanY = rows[0].y;
             var data = img.toData(scanX, scanY, Math.min(710, img.x + img.width - scanX),
                 Math.min(img.y + img.height - scanY, rows[rows.length - 1].y - scanY + 16));
+            // readOptions otherwise transfers the entire game frame every
+            // tick, even though only these small button rows are needed.
+            var optionImage = new A1lib.ImgRefData(data, scanX, scanY);
+            this.pos = { x: scanX, y: scanY, width: data.width, height: data.height, legacy: false };
+            var opts = this.readOptions(optionImage, rows);
             var right = rows[0].x + 80;
             rows.forEach(function (r) {
                 var y = r.y + 7 - scanY, lastDark = r.x + 80;

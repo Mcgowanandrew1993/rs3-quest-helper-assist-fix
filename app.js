@@ -2096,7 +2096,7 @@
 			// Short-lived boxes: if the dialogue changes and the next tick
 			// doesn't reconfirm them, they expire on their own instead of
 			// lingering over whatever replaced the options.
-			var ttl = ASSIST_INTERVAL_MS + 250;
+			var ttl = Math.max(1000, ASSIST_INTERVAL_MS + 250);
 			matches.forEach(function (o) {
 				// Best case: measure the actual button from the capture so
 				// the highlight hugs it exactly.
@@ -2358,7 +2358,7 @@
 				setAssistStatus("Assist: any option works on this screen — pick whichever you like.");
 			} else if (allMatches.length) {
 				drawOptionBoxes(allMatches, pos, img);
-				setAssistStatus((dialogReader.usingButtonFallback ? "Assist: button fallback v4.6 — highlighted \"" : "Assist: highlighted \"") +
+				setAssistStatus((dialogReader.usingButtonFallback ? "Assist: button fallback v4.7 — highlighted \"" : "Assist: highlighted \"") +
 					(allMatches[0].text || ("option " + (dlg.opts.indexOf(allMatches[0]) + 1))) + "\"" +
 					(matchedTarget.subIndex !== null ? " (sub-step)" : ""));
 			} else {

@@ -1,5 +1,5 @@
 /* Font-independent, local OCR for option text the bundled bitmap font cannot read.
- * Button geometry still comes from Alt1. Results are keyed to the exact pixels
+ * Button geometry still comes from Alt1. Results are keyed to the text raster
  * so text from a previous menu can never confirm the current conversation.
  */
 (function (root) {
@@ -26,14 +26,19 @@
         var hash = 2166136261, images = [];
         rows.forEach(function (r) {
             var data = img.toData(r.x + 25, r.y + 1, width, 17);
-            for (var i = 0; i < data.data.length; i += 4) {
-                hash = Math.imul(hash ^ data.data[i], 16777619);
-                hash = Math.imul(hash ^ data.data[i + 1], 16777619);
-                hash = Math.imul(hash ^ data.data[i + 2], 16777619);
+            // Ignore button borders, hover shading and the green overlay.
+            // Keep each bright, neutral glyph pixel at its exact position;
+            // even a changed letter invalidates the cached menu immediately.
+            hash = Math.imul(hash ^ images.length, 16777619);
+            for (var y = 3; y < 14; y++) for (var x = 0; x < data.width; x++) {
+                var i = (y * data.width + x) * 4;
+                var lo = Math.min(data.data[i], data.data[i + 1], data.data[i + 2]);
+                var hi = Math.max(data.data[i], data.data[i + 1], data.data[i + 2]);
+                if (lo >= 110 && hi - lo < 65) hash = Math.imul(hash ^ (1 + y * 768 + x), 16777619);
             }
             images.push(data);
         });
-        var key = width + ":" + rows.length + ":" + (hash >>> 0);
+        var key = rows.length + ":" + (hash >>> 0);
         if (Object.prototype.hasOwnProperty.call(cache, key)) {
             var texts = cache[key];
             return texts && rows.map(function (r, i) {
