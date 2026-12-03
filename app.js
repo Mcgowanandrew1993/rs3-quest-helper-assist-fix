@@ -2080,11 +2080,10 @@
 	function highlightShapes(x, y, w, h) {
 		var cy = Math.round(y + h / 2);
 		return [
-			{ kind: "rect", color: HL_DIM, x: x - 3, y: y - 3, w: w + 6, h: h + 6, lw: 1 },
-			{ kind: "rect", color: HL_BRIGHT, x: x - 1, y: y - 1, w: w + 2, h: h + 2, lw: 2 },
-			{ kind: "rect", color: HL_DIM, x: x + 1, y: y + 1, w: w - 2, h: h - 2, lw: 1 },
-			{ kind: "line", color: HL_BRIGHT, lw: 3, x1: x + 8, y1: cy - 5, x2: x + 14, y2: cy },
-			{ kind: "line", color: HL_BRIGHT, lw: 3, x1: x + 14, y1: cy, x2: x + 8, y2: cy + 5 }
+			{ kind: "rect", color: HL_DIM, x: x - 8, y: y - 8, w: w + 16, h: h + 16, lw: 1 },
+			{ kind: "rect", color: HL_BRIGHT, x: x - 5, y: y - 5, w: w + 10, h: h + 10, lw: 2 },
+			{ kind: "line", color: HL_BRIGHT, lw: 3, x1: x - 20, y1: cy - 5, x2: x - 14, y2: cy },
+			{ kind: "line", color: HL_BRIGHT, lw: 3, x1: x - 14, y1: cy, x2: x - 20, y2: cy + 5 }
 		];
 	}
 
@@ -2103,8 +2102,9 @@
 				var box = null;
 				if (img && dialogPos && dialogPos.width) {
 					try {
-						var cx0 = dialogPos.x + 6, cy0 = o.y - 14;
-						var mb = measureOptionButton(img.toData(cx0, cy0, dialogPos.width - 12, 28));
+						var cx0 = Math.max(img.x, (o.buttonx || dialogPos.x) - 20), cy0 = o.y - 14;
+						var cropWidth = Math.min(img.x + img.width - cx0, dialogPos.x + dialogPos.width + 20 - cx0);
+						var mb = measureOptionButton(img.toData(cx0, cy0, cropWidth, 28));
 						if (mb) box = { x: cx0 + mb.x, y: cy0 + mb.y, w: mb.w, h: mb.h };
 					} catch (e3) { /* capture crop failed — fall through */ }
 				}
@@ -2358,7 +2358,7 @@
 				setAssistStatus("Assist: any option works on this screen — pick whichever you like.");
 			} else if (allMatches.length) {
 				drawOptionBoxes(allMatches, pos, img);
-				setAssistStatus((dialogReader.usingButtonFallback ? "Assist: button fallback v4.7 — highlighted \"" : "Assist: highlighted \"") +
+				setAssistStatus((dialogReader.usingButtonFallback ? "Assist: button fallback v4.8 — highlighted \"" : "Assist: highlighted \"") +
 					(allMatches[0].text || ("option " + (dlg.opts.indexOf(allMatches[0]) + 1))) + "\"" +
 					(matchedTarget.subIndex !== null ? " (sub-step)" : ""));
 			} else {

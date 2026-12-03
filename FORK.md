@@ -1,12 +1,12 @@
 # RS3 Quest Helper: Assist fixes
 
-An unofficial fork of [Kiddsh9331/rs3-quest-helper](https://github.com/Kiddsh9331/rs3-quest-helper). Current patch version: **4.7**.
+An unofficial fork of [Kiddsh9331/rs3-quest-helper](https://github.com/Kiddsh9331/rs3-quest-helper). Current patch version: **4.8**.
 
 ## Changes
 
-- v4.7: migrate quest syncing to Jagex's Adventurer's Log API, accepting its
+- v4.8: migrate quest syncing to Jagex's Adventurer's Log API, accepting its
   quest-ID map and eligibility fields; retain local completion overrides.
-- v4.7: read changed dialogue fonts with local Tesseract OCR when the original
+- v4.8: read changed dialogue fonts with local Tesseract OCR when the original
   bitmap font reader fails. Pixel-keyed results prevent stale menu evidence.
 
 - Modern dialogue-option detection when the original frame reader fails.
@@ -17,14 +17,14 @@ An unofficial fork of [Kiddsh9331/rs3-quest-helper](https://github.com/Kiddsh933
 - Local reward OCR that also works when Alt1 caches the page under a file address.
 
 Walking, combat and item interactions remain manual. Dialogue Auto was confirmed
-in live Alt1 on the tested setup. The latest v4.7 worker fix passes browser tests
+in live Alt1 on the tested setup. The latest v4.8 worker fix passes browser tests
 from HTTP and file-backed origins, but live Alt1 confirmation is pending.
 
 ## Hosted installation
 
 Open https://mcgowanandrew1993.github.io/rs3-quest-helper-assist-fix/index.html
 in Alt1's browser and use the Add to Alt1 banner. The installed app is named
-**RS3 Quest Helper - Assist Fix** and displays **Assist Fix v4.7**.
+**RS3 Quest Helper - Assist Fix** and displays **Assist Fix v4.8**.
 No local server is required for the hosted installation.
 
 Before switching from the local app, export progress in its settings. Import
