@@ -858,4 +858,4 @@ button.active {
 .task-chat-tools label { white-space:nowrap; }
 .task-chat-tools select { min-width:0; background:var(--panel-2); color:var(--text); border:1px solid var(--border); padding:3px; font:inherit; }
 .task-chat-tools button { padding:3px 6px; font-size:11px; }
-.task-chat-status { color:var(--muted); font-size:11px; margin-top:5px; }
+.task-chat-status { color:var(--muted); font-size:11px; margin-top:5px; line-height:1.45; height:2.9em; min-height:2.9em; max-height:2.9em; overflow:hidden; overflow-wrap:anywhere; }

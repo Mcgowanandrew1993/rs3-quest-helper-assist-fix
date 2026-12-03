@@ -33,14 +33,18 @@
         if(matches.length){change(function(){matches.forEach(function(t){state.done[t.page]=true;});});lastDetected='Marked '+matches.map(function(t){return t.name;}).join(', ')+' complete from chat.';}
         return matches;
     }
-    function chatStatus(text) { $('task-chat-status').textContent=text+(lastDetected?' '+lastDetected:''); }
+    function chatStatus(text) {
+        var field=$('task-chat-status'),value=text+(lastDetected?' '+lastDetected:'');
+        if(field.textContent!==value)field.textContent=value;
+        field.title=value;
+    }
     function watchChat(force) {
         if(!catalogue||$('view-tasks').classList.contains('hidden'))return;
         if(!force&&prefs.watchChat===false){chatStatus('Automatic chat tracking is off.');return;}
         if(typeof alt1==='undefined'||!alt1.permissionPixel){chatStatus('Chat tracking needs Alt1 pixel permission.');return;}
         if(alt1.rsLinked===false){chatStatus('Link Alt1 to the game to watch chat.');return;}
         if(!chatReader)chatReader=new AreaTaskChatReader();
-        if(chatReader.busy){chatStatus('Reading visible chat…');return;}
+        if(chatReader.busy)return;
         try{
             var side=prefs.chatSide==='right'?'right':'left';
             if(force)chatReader.lastHash=null;
@@ -48,7 +52,7 @@
                 if($('view-tasks').classList.contains('hidden')||(!force&&prefs.watchChat===false))return;
                 markChatCompletions(names);chatStatus('Watching bottom-'+side+' chat.');
             });
-            chatStatus(chatReader.error?'Chat reader: '+chatReader.error:chatReader.busy?'Reading visible chat…':'Watching bottom-'+side+' chat.');
+            chatStatus(chatReader.error?'Chat reader: '+chatReader.error:'Watching bottom-'+side+' chat.');
         }catch(error){chatStatus('Could not read chat: '+error.message);}
     }
     function decode(code) {
@@ -107,7 +111,7 @@
     function loadCatalogue() {
         if(catalogue){render();return;}if(loading)return;loading=true;$('task-list').textContent='Loading area tasks…';
         var base=location.protocol==='file:'?'https://mcgowanandrew1993.github.io/rs3-quest-helper-assist-fix/':location.href;
-        fetch(new URL('area-tasks-data.json?v=4.10',base).href).then(function(r){if(!r.ok)throw Error('Could not load tasks ('+r.status+').');return r.json();}).then(function(data){
+        fetch(new URL('area-tasks-data.json?v=4.11',base).href).then(function(r){if(!r.ok)throw Error('Could not load tasks ('+r.status+').');return r.json();}).then(function(data){
             if(!data.groups||!data.groups.length)throw Error('Task catalogue is empty.');catalogue=data;var areas=[];
             catalogue.groups.forEach(function(g){if(areas.indexOf(g.area)<0)areas.push(g.area);g.tasks.forEach(function(t){byPage[t.page]={area:g.area,tier:g.tier};});});
             areas.forEach(function(area){var option=node('option',null,area);option.value=area;$('task-area').appendChild(option);});
