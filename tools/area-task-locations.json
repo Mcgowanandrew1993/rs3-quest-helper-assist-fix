@@ -1,290 +1,3021 @@
 {
-  "area": "Lumbridge",
   "updated": "2026-12-03",
-  "description": "A location-grouped loop from Lumbridge Castle. Gather required items first; individual task requirements still apply.",
-  "groups": [
-    {
-      "id": "castle",
-      "name": "Lumbridge Castle",
-      "page": "Lumbridge Castle",
-      "where": "Inside the castle and on its roof. Roof tasks use the ladder outside the bank on the roof.",
-      "tasks": [
-        "Master of All I Survey",
-        "Raise the Roof",
-        "Hail to the Duke, Baby",
-        "Always Be Prepared",
-        "A Meal Fit For a Duke",
-        "Have Your Cake and Eat It",
-        "Willow the Wisp of Smoke",
-        "Are Yew As Fired Up As I Am?",
-        "Ease of Access"
-      ]
-    },
-    {
-      "id": "church",
-      "name": "Castle courtyard & church",
-      "page": "Lumbridge Church",
-      "where": "East of Lumbridge Castle. The church contains Father Aereck, the altar and organ; climb its stairs for the bell.",
-      "tasks": [
-        "Sage Advice",
-        "A Grave Consideration",
-        "Tinkle the Ivories",
-        "Ring My Bell",
-        "Bless Is More",
-        "Gods, Give Me Strength"
-      ]
-    },
-    {
-      "id": "town",
-      "name": "Lumbridge town & market",
-      "page": "Lumbridge",
-      "where": "The shops and services north of the castle, west of the River Lum.",
-      "tasks": [
-        "Doom!",
-        "Window Shopping",
-        "The Fruit of the Sea",
-        "Belter of a Smelter",
-        "One Day, You Shall Be a Fork",
-        "Made to Order",
-        "Building Up Strength"
-      ]
-    },
-    {
-      "id": "farm",
-      "name": "Fred’s farm",
-      "page": "Fred the Farmer",
-      "where": "North-west of Lumbridge, south-east of the windmill. Fred’s farmhouse is east of the sheep pen.",
-      "tasks": [
-        "Wait, That's Not a Sheep"
-      ]
-    },
-    {
-      "id": "mill",
-      "name": "Mill Lane Mill & north cow field",
-      "page": "Mill Lane Mill",
-      "where": "North-west of Lumbridge. Beefy Bill is in the cow field north of the windmill.",
-      "tasks": [
-        "Grinding My Gears",
-        "Where's The Beef?"
-      ]
-    },
-    {
-      "id": "clay",
-      "name": "Draynor clay mine",
-      "page": "Draynor mine",
-      "where": "North-east of the Draynor lodestone and south-east of Draynor Manor.",
-      "tasks": [
-        "Clay More"
-      ]
-    },
-    {
-      "id": "manor",
-      "name": "Draynor Manor",
-      "page": "Draynor Manor",
-      "where": "Enter the grounds of Draynor Manor, north of Draynor Village.",
-      "tasks": [
-        "In the Countyard"
-      ]
-    },
-    {
-      "id": "draynor",
-      "name": "Draynor Village",
-      "page": "Draynor Village",
-      "where": "The market, bank and nearby houses. The pottery oven and wheel are in the northernmost house.",
-      "tasks": [
-        "Beware of Pigzilla",
-        "The Rules of Engagement",
-        "Money Down the Drayn",
-        "Klept-Old-Man-ia",
-        "Eye on the Prize",
-        "Morgan the Merrier",
-        "Just Add Water",
-        "Very Potter",
-        "Hotpot",
-        "Artisan Crafting"
-      ]
-    },
-    {
-      "id": "sewers",
-      "name": "Draynor jailhouse sewers",
-      "page": "Draynor Sewers",
-      "where": "Enter the sewers beneath the jailhouse east of Draynor Village; the anvil is underground.",
-      "tasks": [
-        "Draaaaaiiiiiins...",
-        "Steel Justice",
-        "A Body in the Sewers"
-      ]
-    },
-    {
-      "id": "tower",
-      "name": "Wizards’ Tower",
-      "page": "Wizards' Tower",
-      "where": "On the island south of Draynor Village; cross the bridge to reach the tower.",
-      "tasks": [
-        "Tower Power",
-        "Come In Here and Say That",
-        "What Is This Place?"
-      ]
-    },
-    {
-      "id": "swmine",
-      "name": "South-west swamp mine",
-      "page": "Lumbridge south-west mine",
-      "where": "The mining site at the south-west edge of Lumbridge Swamp.",
-      "tasks": [
-        "Iron On",
-        "Everybody Loves Coal!"
-      ]
-    },
-    {
-      "id": "swamp",
-      "name": "Lumbridge Swamp & Water Altar",
-      "page": "Lumbridge Swamp",
-      "where": "South of Lumbridge Castle. The Water Altar, Zanaris shed and Father Urhney’s shack are separate stops within the swamp.",
-      "tasks": [
-        "Nowt Tool Look At",
-        "You Doity Rat",
-        "It Was Dead Already!",
-        "Camping Trip",
-        "Ratatouille",
-        "Slippery When Wet",
-        "I Can't Hear Dead People",
-        "Not Waving But Drowning"
-      ]
-    },
-    {
-      "id": "coast",
-      "name": "South-east swamp coast",
-      "page": "Lumbridge south-east mine",
-      "where": "The south-east corner of Lumbridge Swamp, with copper rocks and coastal shrimp fishing spots.",
-      "tasks": [
-        "Take Your Pick",
-        "Shrimpin' Ain't Easy"
-      ]
-    },
-    {
-      "id": "river",
-      "name": "River Lum & east cow field",
-      "page": "River Lum",
-      "where": "East of Lumbridge Castle. The A Brief Beef task requires the cow field east of the river, not the field north of the castle.",
-      "tasks": [
-        "And It Was THIS Big!",
-        "Lovely With a Squeeze of Lemon",
-        "Weeping Willow",
-        "A Brief Beef",
-        "Blast and Hellfire"
-      ]
-    },
-    {
-      "id": "alkharid",
-      "name": "Al Kharid gate & mine",
-      "page": "Al Kharid",
-      "where": "Cross from Lumbridge through Al Kharid’s west gate. The silver mine is north of Al Kharid.",
-      "tasks": [
-        "Docking Out",
-        "Hi Ho, Silver"
-      ]
-    }
+  "description": "Location groups across all 13 diary areas. These are practical stops, not a live shortest-path navigator. Tasks with multiple valid locations or generated rooms use activity/flexible groups.",
+  "sources": [
+    "https://runescape.wiki/w/Area_Tasks_achievements"
   ],
-  "npcs": [
+  "routes": [
     {
-      "name": "Duke Horacio",
-      "page": "Duke Horacio",
-      "where": "Upstairs in Lumbridge Castle, one floor above ground level.",
-      "tasks": [
-        "Hail to the Duke, Baby",
-        "Always Be Prepared"
-      ]
+      "area": "Lumbridge",
+      "updated": "2026-12-03",
+      "description": "A location-grouped loop from Lumbridge Castle. Gather required items first; individual task requirements still apply.",
+      "groups": [
+        {
+          "id": "castle",
+          "name": "Lumbridge Castle",
+          "page": "Lumbridge Castle",
+          "where": "Inside the castle and on its roof. Roof tasks use the ladder outside the bank on the roof.",
+          "tasks": [
+            "Master of All I Survey",
+            "Raise the Roof",
+            "Hail to the Duke, Baby",
+            "Always Be Prepared",
+            "A Meal Fit For a Duke",
+            "Have Your Cake and Eat It",
+            "Willow the Wisp of Smoke",
+            "Are Yew As Fired Up As I Am?",
+            "Ease of Access"
+          ]
+        },
+        {
+          "id": "church",
+          "name": "Castle courtyard & church",
+          "page": "Lumbridge Church",
+          "where": "East of Lumbridge Castle. The church contains Father Aereck, the altar and organ; climb its stairs for the bell.",
+          "tasks": [
+            "Sage Advice",
+            "A Grave Consideration",
+            "Tinkle the Ivories",
+            "Ring My Bell",
+            "Bless Is More",
+            "Gods, Give Me Strength"
+          ]
+        },
+        {
+          "id": "town",
+          "name": "Lumbridge town & market",
+          "page": "Lumbridge",
+          "where": "The shops and services north of the castle, west of the River Lum.",
+          "tasks": [
+            "Doom!",
+            "Window Shopping",
+            "The Fruit of the Sea",
+            "Belter of a Smelter",
+            "One Day, You Shall Be a Fork",
+            "Made to Order",
+            "Building Up Strength"
+          ]
+        },
+        {
+          "id": "farm",
+          "name": "Fred’s farm",
+          "page": "Fred the Farmer",
+          "where": "North-west of Lumbridge, south-east of the windmill. Fred’s farmhouse is east of the sheep pen.",
+          "tasks": [
+            "Wait, That's Not a Sheep"
+          ]
+        },
+        {
+          "id": "mill",
+          "name": "Mill Lane Mill & north cow field",
+          "page": "Mill Lane Mill",
+          "where": "North-west of Lumbridge. Beefy Bill is in the cow field north of the windmill.",
+          "tasks": [
+            "Grinding My Gears",
+            "Where's The Beef?"
+          ]
+        },
+        {
+          "id": "clay",
+          "name": "Draynor clay mine",
+          "page": "Draynor mine",
+          "where": "North-east of the Draynor lodestone and south-east of Draynor Manor.",
+          "tasks": [
+            "Clay More"
+          ]
+        },
+        {
+          "id": "manor",
+          "name": "Draynor Manor",
+          "page": "Draynor Manor",
+          "where": "Enter the grounds of Draynor Manor, north of Draynor Village.",
+          "tasks": [
+            "In the Countyard"
+          ]
+        },
+        {
+          "id": "draynor",
+          "name": "Draynor Village",
+          "page": "Draynor Village",
+          "where": "The market, bank and nearby houses. The pottery oven and wheel are in the northernmost house.",
+          "tasks": [
+            "Beware of Pigzilla",
+            "The Rules of Engagement",
+            "Money Down the Drayn",
+            "Klept-Old-Man-ia",
+            "Eye on the Prize",
+            "Morgan the Merrier",
+            "Just Add Water",
+            "Very Potter",
+            "Hotpot",
+            "Artisan Crafting"
+          ]
+        },
+        {
+          "id": "sewers",
+          "name": "Draynor jailhouse sewers",
+          "page": "Draynor Sewers",
+          "where": "Enter the sewers beneath the jailhouse east of Draynor Village; the anvil is underground.",
+          "tasks": [
+            "Draaaaaiiiiiins...",
+            "Steel Justice",
+            "A Body in the Sewers"
+          ]
+        },
+        {
+          "id": "tower",
+          "name": "Wizards’ Tower",
+          "page": "Wizards' Tower",
+          "where": "On the island south of Draynor Village; cross the bridge to reach the tower.",
+          "tasks": [
+            "Tower Power",
+            "Come In Here and Say That",
+            "What Is This Place?"
+          ]
+        },
+        {
+          "id": "swmine",
+          "name": "South-west swamp mine",
+          "page": "Lumbridge south-west mine",
+          "where": "The mining site at the south-west edge of Lumbridge Swamp.",
+          "tasks": [
+            "Iron On",
+            "Everybody Loves Coal!"
+          ]
+        },
+        {
+          "id": "swamp",
+          "name": "Lumbridge Swamp & Water Altar",
+          "page": "Lumbridge Swamp",
+          "where": "South of Lumbridge Castle. The Water Altar, Zanaris shed and Father Urhney’s shack are separate stops within the swamp.",
+          "tasks": [
+            "Nowt Tool Look At",
+            "You Doity Rat",
+            "It Was Dead Already!",
+            "Camping Trip",
+            "Ratatouille",
+            "Slippery When Wet",
+            "I Can't Hear Dead People",
+            "Not Waving But Drowning"
+          ]
+        },
+        {
+          "id": "coast",
+          "name": "South-east swamp coast",
+          "page": "Lumbridge south-east mine",
+          "where": "The south-east corner of Lumbridge Swamp, with copper rocks and coastal shrimp fishing spots.",
+          "tasks": [
+            "Take Your Pick",
+            "Shrimpin' Ain't Easy"
+          ]
+        },
+        {
+          "id": "river",
+          "name": "River Lum & east cow field",
+          "page": "River Lum",
+          "where": "East of Lumbridge Castle. The A Brief Beef task requires the cow field east of the river, not the field north of the castle.",
+          "tasks": [
+            "And It Was THIS Big!",
+            "Lovely With a Squeeze of Lemon",
+            "Weeping Willow",
+            "A Brief Beef",
+            "Blast and Hellfire"
+          ]
+        },
+        {
+          "id": "alkharid",
+          "name": "Al Kharid gate & mine",
+          "page": "Al Kharid",
+          "where": "Cross from Lumbridge through Al Kharid’s west gate. The silver mine is north of Al Kharid.",
+          "tasks": [
+            "Docking Out",
+            "Hi Ho, Silver"
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Duke Horacio",
+          "page": "Duke Horacio",
+          "where": "Upstairs in Lumbridge Castle, one floor above ground level.",
+          "tasks": [
+            "Hail to the Duke, Baby",
+            "Always Be Prepared"
+          ],
+          "source": "https://runescape.wiki/w/Duke_Horacio"
+        },
+        {
+          "name": "Doomsayer",
+          "page": "Doomsayer",
+          "where": "On a box north of the Lumbridge lodestone.",
+          "tasks": [
+            "Doom!"
+          ],
+          "source": "https://runescape.wiki/w/Doomsayer"
+        },
+        {
+          "name": "Lumbridge Sage",
+          "page": "Lumbridge Sage",
+          "where": "Just east of Lumbridge Castle, in front of the church.",
+          "tasks": [
+            "Sage Advice"
+          ],
+          "source": "https://runescape.wiki/w/Lumbridge_Sage"
+        },
+        {
+          "name": "Father Aereck",
+          "page": "Father Aereck",
+          "where": "Inside Lumbridge Church, east of the castle.",
+          "tasks": [
+            "A Grave Consideration",
+            "Bless Is More"
+          ],
+          "source": "https://runescape.wiki/w/Father_Aereck"
+        },
+        {
+          "name": "Fred the Farmer",
+          "page": "Fred the Farmer",
+          "where": "In the farmhouse north-west of Lumbridge, east of the sheep pen and south-east of the windmill.",
+          "tasks": [
+            "Wait, That's Not a Sheep"
+          ],
+          "source": "https://runescape.wiki/w/Fred_the_Farmer"
+        },
+        {
+          "name": "Hank",
+          "page": "Hank",
+          "where": "In Lumbridge Fishing Supplies, next to Lumbridge Market.",
+          "tasks": [
+            "The Fruit of the Sea"
+          ],
+          "source": "https://runescape.wiki/w/Hank"
+        },
+        {
+          "name": "Morgan",
+          "page": "Morgan",
+          "where": "In his house in Draynor Village, north of the market.",
+          "tasks": [
+            "Morgan the Merrier"
+          ],
+          "source": "https://runescape.wiki/w/Morgan"
+        },
+        {
+          "name": "Town crier",
+          "page": "Town crier",
+          "where": "In Draynor Village. Use the Draynor town crier for this task.",
+          "tasks": [
+            "The Rules of Engagement"
+          ],
+          "source": "https://runescape.wiki/w/Town_crier"
+        },
+        {
+          "name": "Wise Old Man",
+          "page": "Wise Old Man",
+          "where": "On the ground floor of the house just north of Draynor bank. His telescope is one floor upstairs.",
+          "tasks": [
+            "Klept-Old-Man-ia",
+            "Eye on the Prize"
+          ],
+          "source": "https://runescape.wiki/w/Wise_Old_Man"
+        },
+        {
+          "name": "Father Urhney",
+          "page": "Father Urhney",
+          "where": "In his shack in Lumbridge Swamp, south of the Zanaris shed.",
+          "tasks": [
+            "I Can't Hear Dead People"
+          ],
+          "source": "https://runescape.wiki/w/Father_Urhney"
+        },
+        {
+          "name": "Archmage Sedridor",
+          "page": "Archmage Sedridor",
+          "where": "At his desk on the south side of the Wizards’ Tower, two floors above ground level.",
+          "tasks": [
+            "What Is This Place?"
+          ],
+          "source": "https://runescape.wiki/w/Archmage_Sedridor"
+        },
+        {
+          "name": "Beefy Bill",
+          "page": "Beefy Bill",
+          "where": "In the cow field north of the Lumbridge windmill. Talk to him or use an item on him to bank it.",
+          "tasks": [
+            "Where's The Beef?"
+          ],
+          "source": "https://runescape.wiki/w/Beefy_Bill"
+        }
+      ],
+      "checked": "2026-12-03"
     },
     {
-      "name": "Doomsayer",
-      "page": "Doomsayer",
-      "where": "On a box north of the Lumbridge lodestone.",
-      "tasks": [
-        "Doom!"
-      ]
+      "area": "Ardougne",
+      "groups": [
+        {
+          "id": "stop-0",
+          "name": "East Ardougne market",
+          "page": "Ardougne market",
+          "where": "Central East Ardougne: stalls, the silk merchant and houses immediately east of the market.",
+          "tasks": [
+            "Yoink!",
+            "Silky Smooth",
+            "Breaking and Entering (achievement)",
+            "A Natural Thief"
+          ]
+        },
+        {
+          "id": "stop-1",
+          "name": "East Ardougne north & river",
+          "page": "East Ardougne",
+          "where": "North of the market: river crossing, farming patches and the Servants' Guild.",
+          "tasks": [
+            "The Essence of Magic",
+            "Are You Being Served?",
+            "What, a Melon?",
+            "Meeting History, Again",
+            "Water Logged",
+            "Green Fingers",
+            "Vine-detta"
+          ]
+        },
+        {
+          "id": "stop-2",
+          "name": "East Ardougne south & zoo",
+          "page": "Ardougne Zoo",
+          "where": "South of the market: zoo, general store and the south-eastern dock.",
+          "tasks": [
+            "Going on a Summer Holiday",
+            "P-P-P-Pick Up Some Prizes",
+            "Vial Deeds",
+            "Don't Eat the Pointy Bit",
+            "A Visit to Charlie",
+            "Get Your Stinking Hands Off Me"
+          ]
+        },
+        {
+          "id": "stop-3",
+          "name": "West Ardougne & training camp",
+          "page": "West Ardougne",
+          "where": "Cross west of the river to West Ardougne; the Combat Training Camp is north of the city.",
+          "tasks": [
+            "Preaching to the Infected",
+            "Boot Camp",
+            "A Cat is For Life...",
+            "Red Revolution",
+            "I Wonder What This Does"
+          ]
+        },
+        {
+          "id": "stop-4",
+          "name": "Ardougne monastery & Tower of Life",
+          "page": "Ardougne Monastery",
+          "where": "South of East Ardougne: monastery and nearby Tower of Life.",
+          "tasks": [
+            "Creator and Destroyer",
+            "Party Pooper",
+            "Are You Chicken?",
+            "It Just Croaked",
+            "Living on a Prayer"
+          ]
+        },
+        {
+          "id": "stop-5",
+          "name": "Witchaven & Legends' Guild",
+          "page": "Witchaven",
+          "where": "East of Ardougne: Witchaven on the coast, then the mine and Legends' Guild to its north.",
+          "tasks": [
+            "Volatile Valuables",
+            "Fearless Fishing",
+            "The Coal Train",
+            "Brace Yourself",
+            "Shadow Boxing"
+          ]
+        },
+        {
+          "id": "stop-6",
+          "name": "Port Khazard & battlefield",
+          "page": "Port Khazard",
+          "where": "South-east of Ardougne: docks, Fight Arena and Khazard Battlefield.",
+          "tasks": [
+            "Gone Fishing",
+            "A Gift from Khazard",
+            "Dukes of Khazard",
+            "They're Long and Pointy",
+            "Catching Some Rays"
+          ]
+        },
+        {
+          "id": "stop-7",
+          "name": "Yanille & Watchtower",
+          "page": "Yanille",
+          "where": "Continue south to Yanille. The Watchtower is outside the northern wall; the guild and shops are inside.",
+          "tasks": [
+            "Bargain Hunter",
+            "Sandy's Secret Getaway",
+            "By the Bucketload",
+            "Just Like That",
+            "Nice View",
+            "Not on My Watch",
+            "Who Wants to Watch the Watchtower?",
+            "Monkey Business",
+            "You Could Just Knock",
+            "Almost Made in Ardougne"
+          ]
+        },
+        {
+          "id": "stop-8",
+          "name": "Ourania & western Hunter area",
+          "page": "Ourania Altar",
+          "where": "West of Ardougne: the Ourania altar and salamander hunting area outside it.",
+          "tasks": [
+            "I Know a Shortcut",
+            "Ourania Mania",
+            "It's My Newt",
+            "Abyssal Valet",
+            "Honestly, It's Not a Purse"
+          ]
+        },
+        {
+          "id": "stop-9",
+          "name": "Tree Gnome Village & Observatory",
+          "page": "Tree Gnome Village",
+          "where": "South-west of Ardougne: fruit-tree patch by Tree Gnome Village and the Observatory farther west.",
+          "tasks": [
+            "Star Seeker",
+            "A Taste of the Exotic"
+          ]
+        },
+        {
+          "id": "stop-10",
+          "name": "Castle Wars",
+          "page": "Castle Wars",
+          "where": "South-west Kandarin, west of Yanille. Activity tasks require entering a match.",
+          "tasks": [
+            "Playing the Waiting Game",
+            "No Time to Lose",
+            "Arriving in Style",
+            "You're the Dirty Rascal",
+            "Artillery Strike"
+          ]
+        },
+        {
+          "id": "stop-11",
+          "name": "Chaos Druid Tower",
+          "page": "Chaos Druid Tower",
+          "where": "North-west of East Ardougne; enter the tower and descend to its dungeon.",
+          "tasks": [
+            "Blood Bank Withdrawal"
+          ]
+        },
+        {
+          "id": "stop-12",
+          "name": "Ardougne arrival spell",
+          "page": "East Ardougne",
+          "where": "Teleport task: cast the named spell from a suitable starting location.",
+          "tasks": [
+            "Ardougne Express"
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Wizard Cromperty",
+          "page": "Wizard Cromperty",
+          "where": "In the north-east corner of East Ardougne, inside his house.",
+          "tasks": [
+            "The Essence of Magic"
+          ],
+          "source": "https://runescape.wiki/w/Wizard_Cromperty"
+        },
+        {
+          "name": "Silk merchant",
+          "page": "Silk merchant",
+          "where": "At the silk stall in central East Ardougne market.",
+          "tasks": [
+            "Silky Smooth"
+          ],
+          "source": "https://runescape.wiki/w/Silk_merchant"
+        },
+        {
+          "name": "Civilian",
+          "page": "Civilian",
+          "where": "In northern West Ardougne, just east of the Underground Pass entrance.",
+          "tasks": [
+            "A Cat is For Life...",
+            "Red Revolution"
+          ],
+          "source": "https://runescape.wiki/w/Civilian"
+        },
+        {
+          "name": "Recruiter",
+          "page": "Recruiter",
+          "where": "In West Ardougne town square.",
+          "tasks": [
+            "Red Revolution"
+          ],
+          "source": "https://runescape.wiki/w/Recruiter"
+        },
+        {
+          "name": "Captain Barnaby",
+          "page": "Captain Barnaby",
+          "where": "On the dock east of The Poison Arrow in south-eastern East Ardougne.",
+          "tasks": [
+            "Going on a Summer Holiday"
+          ],
+          "source": "https://runescape.wiki/w/Captain_Barnaby"
+        },
+        {
+          "name": "Larry",
+          "page": "Larry",
+          "where": "At Ardougne Zoo; Chuck replaces him for Penguin Hide and Seek after Hunt for Red Raktuber.",
+          "tasks": [
+            "P-P-P-Pick Up Some Prizes"
+          ],
+          "source": "https://runescape.wiki/w/Larry"
+        },
+        {
+          "name": "Chuck",
+          "page": "Chuck",
+          "where": "Inside the polar-bear enclosure at Ardougne Zoo after Hunt for Red Raktuber.",
+          "tasks": [
+            "P-P-P-Pick Up Some Prizes"
+          ],
+          "source": "https://runescape.wiki/w/Chuck"
+        },
+        {
+          "name": "Monkey minder",
+          "page": "Monkey minder",
+          "where": "Beside the monkey cage in Ardougne Zoo.",
+          "tasks": [
+            "Get Your Stinking Hands Off Me"
+          ],
+          "source": "https://runescape.wiki/w/Monkey_minder"
+        },
+        {
+          "name": "Brother Omad",
+          "page": "Brother Omad",
+          "where": "Inside Ardougne Monastery, south of East Ardougne.",
+          "tasks": [
+            "Party Pooper"
+          ],
+          "source": "https://runescape.wiki/w/Brother_Omad"
+        },
+        {
+          "name": "Aemad",
+          "page": "Aemad",
+          "where": "At Aemad’s Adventuring Supplies, south of the church and north of Ardougne Zoo.",
+          "tasks": [
+            "Vial Deeds"
+          ],
+          "source": "https://runescape.wiki/w/Aemad"
+        },
+        {
+          "name": "Kortan",
+          "page": "Kortan",
+          "where": "At Aemad’s Adventuring Supplies, south of the church and north of Ardougne Zoo.",
+          "tasks": [
+            "Vial Deeds"
+          ],
+          "source": "https://runescape.wiki/w/Kortan"
+        },
+        {
+          "name": "Aleck",
+          "page": "Aleck",
+          "where": "In Aleck’s Hunter Emporium, south-west Yanille.",
+          "tasks": [
+            "Bargain Hunter"
+          ],
+          "source": "https://runescape.wiki/w/Aleck"
+        },
+        {
+          "name": "Chief servant",
+          "page": "Chief servant",
+          "where": "Inside the Servants’ Guild in north-east East Ardougne, south-east of the lodestone.",
+          "tasks": [
+            "Are You Being Served?"
+          ],
+          "source": "https://runescape.wiki/w/Chief_servant"
+        },
+        {
+          "name": "Tindel Marchant",
+          "page": "Tindel Marchant",
+          "where": "At the end of the southernmost pier in eastern Port Khazard.",
+          "tasks": [
+            "They're Long and Pointy"
+          ],
+          "source": "https://runescape.wiki/w/Tindel_Marchant"
+        },
+        {
+          "name": "Ezekial Lovecraft",
+          "page": "Ezekial Lovecraft",
+          "where": "Inside Lovecraft’s Tackle, the fishing shop in Witchaven.",
+          "tasks": [
+            "Volatile Valuables"
+          ],
+          "source": "https://runescape.wiki/w/Ezekial_Lovecraft"
+        },
+        {
+          "name": "Bert",
+          "page": "Bert",
+          "where": "At his cabin beside the sandpit, north of the player-owned-house portal in Yanille.",
+          "tasks": [
+            "By the Bucketload"
+          ],
+          "source": "https://runescape.wiki/w/Bert"
+        },
+        {
+          "name": "Sarah (Meeting History)",
+          "page": "Sarah (Meeting History)",
+          "where": "In the past, north of Ardougne. Use the enchanted key at the location described in this task’s guide.",
+          "tasks": [
+            "Meeting History, Again"
+          ],
+          "source": "https://runescape.wiki/w/Sarah_(Meeting_History)"
+        },
+        {
+          "name": "Thormac",
+          "page": "Thormac",
+          "where": "On the top floor of the Sorcerer’s Tower, south of Seers’ Village.",
+          "tasks": [
+            "Nice View"
+          ],
+          "source": "https://runescape.wiki/w/Thormac"
+        }
+      ],
+      "checked": "2026-12-03"
     },
     {
-      "name": "Lumbridge Sage",
-      "page": "Lumbridge Sage",
-      "where": "Just east of Lumbridge Castle, in front of the church.",
-      "tasks": [
-        "Sage Advice"
-      ]
+      "area": "Daemonheim",
+      "groups": [
+        {
+          "id": "stop-0",
+          "name": "Peninsula entrance & surface",
+          "page": "Daemonheim",
+          "where": "On the surface of Daemonheim, outside the dungeon floors.",
+          "tasks": [
+            "A Road Less Travelled"
+          ]
+        },
+        {
+          "id": "stop-1",
+          "name": "Sagas & Skaldrun",
+          "page": "Fremennik Saga",
+          "where": "Find Skaldrun on Daemonheim's surface after freeing him on a frozen floor; begin sagas through him.",
+          "tasks": [
+            "Tales of Old",
+            "300",
+            "Epic Epic"
+          ]
+        },
+        {
+          "id": "stop-2",
+          "name": "Sinkholes & resource-dungeon route",
+          "page": "Sinkholes",
+          "where": "Sinkholes move between locations; follow the current activity location. Ironman alternatives use the resource dungeons listed in the task.",
+          "tasks": [
+            "Sinking Fast",
+            "Totem Pole Position"
+          ]
+        },
+        {
+          "id": "stop-3",
+          "name": "Braindeath Island detour",
+          "page": "Braindeath Island",
+          "where": "Outside Daemonheim: travel to Braindeath Island and enter the 'Rum'geon.",
+          "tasks": [
+            "Alcrabholic"
+          ]
+        },
+        {
+          "id": "stop-4",
+          "name": "Dungeon setup & starting room",
+          "page": "Dungeoneering",
+          "where": "Inside an active dungeon: starting-room services, binds, floor selection and progress settings.",
+          "tasks": [
+            "Take It From the Top",
+            "Change of a Dress",
+            "Kinprovements",
+            "A Prayer Opportunity",
+            "In the Darkness Bind Them",
+            "Stacked"
+          ]
+        },
+        {
+          "id": "stop-5",
+          "name": "Dungeon skilling rooms",
+          "page": "Dungeoneering",
+          "where": "Inside dungeon floors. Resource rooms are generated per floor, so there is no fixed map position.",
+          "tasks": [
+            "Setting Up",
+            "Invisible Ink",
+            "Fashion Victim",
+            "A Flicker in Darkness",
+            "Port Enter",
+            "Drink Me",
+            "Spinal Trap",
+            "Cache Box",
+            "Lawful Crafting",
+            "Thanks for the Memories",
+            "The Wanderer",
+            "Any fin is Possible",
+            "Orbful",
+            "Top Hat (achievement)",
+            "Pass the Port"
+          ]
+        },
+        {
+          "id": "stop-6",
+          "name": "Dungeon bosses & combat",
+          "page": "Dungeoneering",
+          "where": "Inside dungeon floors: prepare the task's items before entering the boss room.",
+          "tasks": [
+            "Kitchen Aid",
+            "Gorajo Fandango",
+            "You're Not the Boss of Me",
+            "Tactical Retreat (Daemonheim achievement)",
+            "Nice to Meet You, Wall",
+            "Up to the Gods",
+            "Healing Factor",
+            "Hoof Rot",
+            "Get Stuffed",
+            "Gulega-d to Rest"
+          ]
+        },
+        {
+          "id": "stop-7",
+          "name": "Dungeon floor objectives",
+          "page": "Dungeoneering floors",
+          "where": "Choose the required floor theme, complexity and party size before starting; complete these during the same floor where possible.",
+          "tasks": [
+            "It's Dangerous to go Alone",
+            "The Lone Dungeoneer",
+            "Dere-licked",
+            "Untouchable (achievement)",
+            "You Got Some Nice Drapes There",
+            "I Want It All",
+            "And I Want It Now",
+            "Marm's Armoury",
+            "Occult Classic"
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Skaldrun",
+          "page": "Skaldrun",
+          "where": "On the Daemonheim peninsula after freeing him from ice on a frozen Dungeoneering floor.",
+          "tasks": [
+            "Tales of Old",
+            "300"
+          ],
+          "source": "https://runescape.wiki/w/Skaldrun"
+        }
+      ],
+      "checked": "2026-12-03"
     },
     {
-      "name": "Father Aereck",
-      "page": "Father Aereck",
-      "where": "Inside Lumbridge Church, east of the castle.",
-      "tasks": [
-        "A Grave Consideration",
-        "Bless Is More"
-      ]
+      "area": "Desert",
+      "groups": [
+        {
+          "id": "stop-0",
+          "name": "Al Kharid town & palace",
+          "page": "Al Kharid",
+          "where": "Northern desert: palace, bank, market and cactus patch in Al Kharid.",
+          "tasks": [
+            "Assassin's Feed",
+            "Kookookachat",
+            "So Su Me",
+            "Say It, Don't Spray It",
+            "1001 Kharidian Spikes"
+          ]
+        },
+        {
+          "id": "stop-1",
+          "name": "Al Kharid mine, fire altar & arena",
+          "page": "Al Kharid mine",
+          "where": "North of Al Kharid: mine/resource dungeon, fire altar and Mage Training Arena.",
+          "tasks": [
+            "Fire at Will",
+            "Extra Cheese",
+            "Open Sesame"
+          ]
+        },
+        {
+          "id": "stop-2",
+          "name": "Het's Oasis & river crossing",
+          "page": "Het's Oasis",
+          "where": "East of Al Kharid: Het's Oasis; the River Lum grapple is west of the desert.",
+          "tasks": [
+            "Memento Mori",
+            "A Bridge Not Far"
+          ]
+        },
+        {
+          "id": "stop-3",
+          "name": "Citharede Abbey",
+          "page": "Abbey of St. Elspeth Citharede",
+          "where": "East of Al Kharid. Use the courtyard for dancers and the abbey interior for the cithara.",
+          "tasks": [
+            "Wiggle Room",
+            "A, B, Cithara"
+          ]
+        },
+        {
+          "id": "stop-4",
+          "name": "Uzer & eastern Hunter area",
+          "page": "Uzer",
+          "where": "Eastern desert around Uzer: teak tree, eagle transport and golden warblers.",
+          "tasks": [
+            "Fool's Gold",
+            "Faster than a Speeding Bullet",
+            "An Teak"
+          ]
+        },
+        {
+          "id": "stop-5",
+          "name": "Kalphite lair",
+          "page": "Kalphite Lair",
+          "where": "West of the northern desert. Queen tasks take place deeper inside the lair.",
+          "tasks": [
+            "Away with the Kalphites",
+            "Nipped in the Bug",
+            "Ludikeris"
+          ]
+        },
+        {
+          "id": "stop-6",
+          "name": "Bedabin Camp & quarry",
+          "page": "Bedabin Camp",
+          "where": "Western desert: Bedabin Camp, nearby deposit chest and the quarry south of the Bandit Camp.",
+          "tasks": [
+            "Taken for Granite",
+            "Security through Obscurity"
+          ]
+        },
+        {
+          "id": "stop-7",
+          "name": "Pollnivneach & Smoke Dungeon",
+          "page": "Pollnivneach",
+          "where": "Central desert: Sumona's house, Summoning obelisk south-west of town and Smoke Dungeon to the west.",
+          "tasks": [
+            "Unbeetleable",
+            "More Fletcher than Sumona",
+            "Drafty in Here"
+          ]
+        },
+        {
+          "id": "stop-8",
+          "name": "Nardah",
+          "page": "Nardah",
+          "where": "South-east desert: town shops, fountain and Elidinis shrine; keep from-scratch tasks within Nardah.",
+          "tasks": [
+            "Heathen Idle",
+            "Goat Harralander?",
+            "Ug Thankee Kindly",
+            "I'm Super"
+          ]
+        },
+        {
+          "id": "stop-9",
+          "name": "Sophanem & Pyramid Plunder",
+          "page": "Sophanem",
+          "where": "Southern desert. Enter Pyramid Plunder in Sophanem for the artefact and sarcophagus tasks.",
+          "tasks": [
+            "Seems Legit",
+            "Wake-Up Call",
+            "Room Service"
+          ]
+        },
+        {
+          "id": "stop-10",
+          "name": "Agility Pyramid",
+          "page": "Agility Pyramid",
+          "where": "South of the desert mining camp. Simon waits at the pyramid base.",
+          "tasks": [
+            "All Square"
+          ]
+        },
+        {
+          "id": "stop-11",
+          "name": "Enakhra's Temple",
+          "page": "Enakhra's Temple",
+          "where": "South of the quarry in the western desert; the fountain is inside the temple.",
+          "tasks": [
+            "Enaqua"
+          ]
+        },
+        {
+          "id": "stop-12",
+          "name": "Dominion Tower",
+          "page": "Dominion Tower",
+          "where": "East bank of the River Elid, north-west of Nardah.",
+          "tasks": [
+            "I Like to Watch",
+            "Sun Shade"
+          ]
+        },
+        {
+          "id": "stop-13",
+          "name": "Desert strykewyrms",
+          "page": "Desert strykewyrm",
+          "where": "East of Al Kharid, north of the desert eagle transport area; investigate the mounds.",
+          "tasks": [
+            "Staff on Stryke"
+          ]
+        },
+        {
+          "id": "stop-14",
+          "name": "Flexible desert stop",
+          "page": "Kharidian Desert",
+          "where": "These tasks allow a choice of desert location. Combine them with a nearby stop after gathering the required equipment.",
+          "tasks": [
+            "Touring Gear",
+            "Don't You Dare Close Your Eyes",
+            "Slash Fund",
+            "Overcut",
+            "Skinful",
+            "Water on the Brain",
+            "Ice-Cold Killer",
+            "Ankle Support"
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Khoochak",
+          "page": "Khoochak",
+          "where": "In Al Kharid palace.",
+          "tasks": [
+            "Kookookachat"
+          ],
+          "source": "https://runescape.wiki/w/Khoochak"
+        },
+        {
+          "name": "Rewards Guardian",
+          "page": "Rewards Guardian",
+          "where": "At the Mage Training Arena rewards shop, north of Al Kharid.",
+          "tasks": [
+            "Extra Cheese"
+          ],
+          "source": "https://runescape.wiki/w/Rewards_Guardian"
+        },
+        {
+          "name": "Simon Templeton",
+          "page": "Simon Templeton",
+          "where": "At the base of the Agility Pyramid in the southern Kharidian Desert.",
+          "tasks": [
+            "All Square"
+          ],
+          "source": "https://runescape.wiki/w/Simon_Templeton"
+        },
+        {
+          "name": "Sumona",
+          "page": "Sumona",
+          "where": "In her house in northern Pollnivneach, south-east of the magic-carpet stop.",
+          "tasks": [
+            "More Fletcher than Sumona"
+          ],
+          "source": "https://runescape.wiki/w/Sumona"
+        },
+        {
+          "name": "Al the Camel",
+          "page": "Al the Camel",
+          "where": "Wandering outside Al Kharid bank.",
+          "tasks": [
+            "Say It, Don't Spray It"
+          ],
+          "source": "https://runescape.wiki/w/Al_the_Camel"
+        },
+        {
+          "name": "Ali Morrisane",
+          "page": "Ali Morrisane",
+          "where": "In northern Al Kharid market, near the silk trader. Use his rune shop’s easy Runedoku casket after the Rogue Trader unlocks.",
+          "tasks": [
+            "So Su Me"
+          ],
+          "source": "https://runescape.wiki/w/Ali_Morrisane"
+        }
+      ],
+      "checked": "2026-12-03"
     },
     {
-      "name": "Fred the Farmer",
-      "page": "Fred the Farmer",
-      "where": "In the farmhouse north-west of Lumbridge, east of the sheep pen and south-east of the windmill.",
-      "tasks": [
-        "Wait, That's Not a Sheep"
-      ]
+      "area": "Falador",
+      "groups": [
+        {
+          "id": "stop-0",
+          "name": "White Knights' Castle",
+          "page": "White Knights' Castle",
+          "where": "Southern Falador. Use the castle stairs for its upper floors, herald and altar.",
+          "tasks": [
+            "Sir Mitt",
+            "Family Values",
+            "Child of Saradomin",
+            "Altar-ed State"
+          ]
+        },
+        {
+          "id": "stop-1",
+          "name": "Falador Park & north wall",
+          "page": "Falador Park",
+          "where": "North-east Falador: park, mole entrance, tree patch and north-wall grapple.",
+          "tasks": [
+            "Sniffing Out the Mole",
+            "It's Not Wabbit Season",
+            "Climbing the Walls",
+            "Look Spiffy For Tiffy",
+            "It Spoiled My View",
+            "I Swear I Heard It Scream",
+            "I've Changed My Mind!"
+          ]
+        },
+        {
+          "id": "stop-2",
+          "name": "Falador shops & streets",
+          "page": "Falador",
+          "where": "Central Falador: shops, tavern, west-bank pump and guards.",
+          "tasks": [
+            "The Good Stuff",
+            "Chain Store",
+            "Chinchompa Powered!",
+            "Fill Yer Bucket",
+            "They Have Families to Feed",
+            "...You'd Best Come A-cookin'",
+            "A String and a Flare"
+          ]
+        },
+        {
+          "id": "stop-3",
+          "name": "Party Room",
+          "page": "Falador Party Room",
+          "where": "North-east Falador, outside the park's east side.",
+          "tasks": [
+            "Going Along With the 'Fro"
+          ]
+        },
+        {
+          "id": "stop-4",
+          "name": "Falador farm & south wall",
+          "page": "Falador farm",
+          "where": "Between southern Falador and Port Sarim: Sarah's shop, loom and allotments.",
+          "tasks": [
+            "Amulet of Weedspeak",
+            "My Way or the Highway",
+            "Fruit of the Loom",
+            "Is It So Hard to Walk Round?",
+            "Stoic Sweetcorn Guardian"
+          ]
+        },
+        {
+          "id": "stop-5",
+          "name": "Port Sarim shops & docks",
+          "page": "Port Sarim",
+          "where": "South of Falador: shops along the waterfront and boats at the docks.",
+          "tasks": [
+            "Mudskip the Light Fantastic",
+            "Disarm and Embark",
+            "These Aren't the Coins You're Looking For",
+            "Kitty Litter",
+            "It Matches My Eyes",
+            "Banned For Life"
+          ]
+        },
+        {
+          "id": "stop-6",
+          "name": "Rimmington & Dark Wizards' Tower",
+          "page": "Rimmington",
+          "where": "West of Port Sarim: chemist in Rimmington and Dark Wizards' Tower north-west of the village.",
+          "tasks": [
+            "Blinded With Science",
+            "A Knight in the Darkness"
+          ]
+        },
+        {
+          "id": "stop-7",
+          "name": "Thurgo, Mudskipper Point & ice dungeon",
+          "page": "Mudskipper Point",
+          "where": "South of Port Sarim: Thurgo's hut/anvil, the peninsula and the Asgarnian Ice Dungeon entrance.",
+          "tasks": [
+            "Ice the Icy",
+            "Do They Come in Other Colours?",
+            "I Heard You Like Mudskips",
+            "The Mogre Mash",
+            "Why Oh Wyvern"
+          ]
+        },
+        {
+          "id": "stop-8",
+          "name": "Dwarven Mine & Living Rock Caverns",
+          "page": "Dwarven Mine",
+          "where": "Under the Falador/Ice Mountain area. The Living Rock Caverns are reached from the northern Dwarven Mine.",
+          "tasks": [
+            "The Stonemasons",
+            "When This Cavern's Rockin'...",
+            "Concentration Is Key"
+          ]
+        },
+        {
+          "id": "stop-9",
+          "name": "Mind altar & Black Knights' area",
+          "page": "Mind Altar",
+          "where": "North of Falador: mind altar west of Ice Mountain and Black Knights around their fortress.",
+          "tasks": [
+            "Making My Mind Up",
+            "It's Nothing Personal",
+            "Mass Production"
+          ]
+        },
+        {
+          "id": "stop-10",
+          "name": "Elemental wizards",
+          "page": "Elemental wizard",
+          "where": "South of Falador, near the road between the Falador farm and Port Sarim.",
+          "tasks": [
+            "Elementary Medicine"
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Sarah",
+          "page": "Sarah",
+          "where": "Inside Sarah’s Farming Shop at the farm north of Port Sarim.",
+          "tasks": [
+            "Amulet of Weedspeak"
+          ],
+          "source": "https://runescape.wiki/w/Sarah"
+        },
+        {
+          "name": "Emily",
+          "page": "Emily",
+          "where": "At the Rising Sun inn in Falador.",
+          "tasks": [
+            "The Good Stuff"
+          ],
+          "source": "https://runescape.wiki/w/Emily"
+        },
+        {
+          "name": "Kaylee",
+          "page": "Kaylee",
+          "where": "At the Rising Sun inn in Falador.",
+          "tasks": [
+            "The Good Stuff"
+          ],
+          "source": "https://runescape.wiki/w/Kaylee"
+        },
+        {
+          "name": "Tina",
+          "page": "Tina",
+          "where": "Upstairs, one floor above ground, in the Rising Sun inn in Falador.",
+          "tasks": [
+            "The Good Stuff"
+          ],
+          "source": "https://runescape.wiki/w/Tina"
+        },
+        {
+          "name": "Wayne",
+          "page": "Wayne",
+          "where": "Inside Wayne’s Chains in southern Falador.",
+          "tasks": [
+            "Chain Store"
+          ],
+          "source": "https://runescape.wiki/w/Wayne"
+        },
+        {
+          "name": "Sir Renitee",
+          "page": "Sir Renitee",
+          "where": "Eastern side of the White Knights’ Castle, one floor above ground level.",
+          "tasks": [
+            "Family Values",
+            "Child of Saradomin"
+          ],
+          "source": "https://runescape.wiki/w/Sir_Renitee"
+        },
+        {
+          "name": "Hairdresser",
+          "page": "Hairdresser",
+          "where": "In the hairdresser’s shop in north-west Falador; Ridgeley is his pet in the shop.",
+          "tasks": [
+            "Chinchompa Powered!"
+          ],
+          "source": "https://runescape.wiki/w/Hairdresser"
+        },
+        {
+          "name": "Party Pete",
+          "page": "Party Pete",
+          "where": "Inside the Falador Party Room in north-east Falador.",
+          "tasks": [
+            "Going Along With the 'Fro"
+          ],
+          "source": "https://runescape.wiki/w/Party_Pete"
+        },
+        {
+          "name": "Sir Tiffy Cashien",
+          "page": "Sir Tiffy Cashien",
+          "where": "Seated on a bench in Falador Park.",
+          "tasks": [
+            "Look Spiffy For Tiffy"
+          ],
+          "source": "https://runescape.wiki/w/Sir_Tiffy_Cashien"
+        },
+        {
+          "name": "Thurgo",
+          "page": "Thurgo",
+          "where": "At the hut/anvil south of Port Sarim, north of Mudskipper Point.",
+          "tasks": [
+            "Do They Come in Other Colours?"
+          ],
+          "source": "https://runescape.wiki/w/Thurgo"
+        },
+        {
+          "name": "Betty",
+          "page": "Betty",
+          "where": "Inside Betty’s Magic Emporium in Port Sarim.",
+          "tasks": [
+            "It Matches My Eyes"
+          ],
+          "source": "https://runescape.wiki/w/Betty"
+        },
+        {
+          "name": "The Face",
+          "page": "The Face",
+          "where": "North of Gerrant’s Fishy Business, Port Sarim’s fishing shop.",
+          "tasks": [
+            "Kitty Litter"
+          ],
+          "source": "https://runescape.wiki/w/The_Face"
+        }
+      ],
+      "checked": "2026-12-03"
     },
     {
-      "name": "Hank",
-      "page": "Hank",
-      "where": "In Lumbridge Fishing Supplies, next to Lumbridge Market.",
-      "tasks": [
-        "The Fruit of the Sea"
-      ]
+      "area": "Fremennik",
+      "groups": [
+        {
+          "id": "stop-0",
+          "name": "Rellekka town",
+          "page": "Rellekka",
+          "where": "Northern mainland hub: longhall, market, furnace, churn and town piers.",
+          "tasks": [
+            "Why Won't You Die?",
+            "Why Did the Lobster Blush?",
+            "Peer Off the Pier",
+            "A Familiar Feeling (achievement)",
+            "Fremennik History 101",
+            "Who's a Good Boy?",
+            "Only Takes a Little Vial",
+            "Fremmental",
+            "You Really Don't Need Any More Shoes",
+            "Grand Theft Fish",
+            "Dress to Impress",
+            "Fish Fingers"
+          ]
+        },
+        {
+          "id": "stop-1",
+          "name": "Southern Rellekka & windswept tree",
+          "page": "Windswept tree",
+          "where": "South-east of Rellekka: windswept tree and fairy-ring mountain; Fossegrimen's altar is south-west of town.",
+          "tasks": [
+            "King Conifer",
+            "You Know You Want It!",
+            "Fairy Mountaineering"
+          ]
+        },
+        {
+          "id": "stop-2",
+          "name": "Northern Hunter area",
+          "page": "Rellekka Hunter area",
+          "where": "North-east of Rellekka, on the snowy hunting plains.",
+          "tasks": [
+            "Hunting the Hunter",
+            "Endangered Species",
+            "Big Game Hunter (achievement)"
+          ]
+        },
+        {
+          "id": "stop-3",
+          "name": "Fremennik Slayer Dungeon",
+          "page": "Fremennik Slayer Dungeon",
+          "where": "South-east of Rellekka, near fairy ring AJR; creatures and shortcut are inside.",
+          "tasks": [
+            "Bring the Antipoisons",
+            "First Stryke",
+            "Leap of Faith (Fremennik achievement)"
+          ]
+        },
+        {
+          "id": "stop-4",
+          "name": "Waterbirth Island",
+          "page": "Waterbirth Island",
+          "where": "Sail from Rellekka; enter the dungeon for dagannoths.",
+          "tasks": [
+            "Defeating Deadly Dagannoths",
+            "Axe'll Grease"
+          ]
+        },
+        {
+          "id": "stop-5",
+          "name": "Jatizso & Neitiznot",
+          "page": "Fremennik Isles",
+          "where": "Sail from Rellekka to the isles. Trolls and tower guards are on the northern island routes.",
+          "tasks": [
+            "Cool Story, Bro",
+            "Yak Attack",
+            "Jaws Breaker"
+          ]
+        },
+        {
+          "id": "stop-6",
+          "name": "Miscellania & Etceteria",
+          "page": "Etceteria",
+          "where": "Sail from Rellekka; collect kingdom resources from the managing NPC.",
+          "tasks": [
+            "A Periodic Table"
+          ]
+        },
+        {
+          "id": "stop-7",
+          "name": "Lunar Isle",
+          "page": "Lunar Isle",
+          "where": "Travel to Lunar Isle; use its essence mine and astral altar for the corresponding tasks.",
+          "tasks": [
+            "Runes on the Moon",
+            "Easy As Pie",
+            "Astronomical!"
+          ]
+        },
+        {
+          "id": "stop-8",
+          "name": "Barbarian Outpost",
+          "page": "Barbarian Outpost",
+          "where": "South-west of Rellekka: Barbarian Assault and the agility courses.",
+          "tasks": [
+            "Assaulted Goodies",
+            "The Graceful Barbarian",
+            "Limber Lumber Jumper"
+          ]
+        },
+        {
+          "id": "stop-9",
+          "name": "Otto's Grotto & Ancient Cavern",
+          "page": "Otto's Grotto",
+          "where": "South of the Barbarian Outpost by Baxtorian Falls. Otto's house/anvil are on the surface; the whirlpool leads into the Ancient Cavern.",
+          "tasks": [
+            "Oxymoron Incarnate",
+            "Pyre At Will",
+            "How to Maim Your Dragon",
+            "This Hasta Work",
+            "Potting With Otto",
+            "No Smoke Without Pyre"
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Captain Cain",
+          "page": "Captain Cain",
+          "where": "At Barbarian Assault in the Barbarian Outpost.",
+          "tasks": [
+            "Assaulted Goodies"
+          ],
+          "source": "https://runescape.wiki/w/Captain_Cain"
+        },
+        {
+          "name": "Otto Godblessed",
+          "page": "Otto Godblessed",
+          "where": "At Otto’s Grotto, south of the Barbarian Outpost beside Baxtorian Falls.",
+          "tasks": [
+            "Oxymoron Incarnate"
+          ],
+          "source": "https://runescape.wiki/w/Otto_Godblessed"
+        },
+        {
+          "name": "Hunting expert (Rellekka Hunter area)",
+          "page": "Hunting expert (Rellekka Hunter area)",
+          "where": "On the snowy hunting plains north-east of Rellekka.",
+          "tasks": [
+            "Hunting the Hunter"
+          ],
+          "source": "https://runescape.wiki/w/Hunting_expert_(Rellekka_Hunter_area)"
+        },
+        {
+          "name": "Brundt the Chieftain",
+          "page": "Brundt the Chieftain",
+          "where": "Inside Rellekka’s longhall.",
+          "tasks": [
+            "Fremennik History 101"
+          ],
+          "source": "https://runescape.wiki/w/Brundt_the_Chieftain"
+        },
+        {
+          "name": "Fossegrimen",
+          "page": "Fossegrimen",
+          "where": "Summon her by using the required raw fish on the strange altar south-west of Rellekka.",
+          "tasks": [
+            "You Know You Want It!"
+          ],
+          "source": "https://runescape.wiki/w/Fossegrimen"
+        },
+        {
+          "name": "Yrsa",
+          "page": "Yrsa",
+          "where": "Inside Yrsa’s Accoutrements in Rellekka.",
+          "tasks": [
+            "You Really Don't Need Any More Shoes"
+          ],
+          "source": "https://runescape.wiki/w/Yrsa"
+        }
+      ],
+      "checked": "2026-12-03"
     },
     {
-      "name": "Morgan",
-      "page": "Morgan",
-      "where": "In his house in Draynor Village, north of the market.",
-      "tasks": [
-        "Morgan the Merrier"
-      ]
+      "area": "Karamja",
+      "groups": [
+        {
+          "id": "stop-0",
+          "name": "Musa Point & banana plantation",
+          "page": "Musa Point",
+          "where": "North-east Karamja: plantation, fishing beach and Port Sarim dock.",
+          "tasks": [
+            "Five a Day (Easy Karamja achievement)",
+            "Put to Port in Port Sarim",
+            "Fruity Catch",
+            "Beachcomber (achievement)"
+          ]
+        },
+        {
+          "id": "stop-1",
+          "name": "Volcano, TzHaar & Crandor route",
+          "page": "Karamja Volcano",
+          "where": "West of Musa Point: enter the volcano for TzHaar and the tunnel to Crandor.",
+          "tasks": [
+            "TzHaar Wars",
+            "Back Cran-door",
+            "Dungeons and Dragons",
+            "Flawless Victory",
+            "Play Dead, Doggy",
+            "Quick As a Shot",
+            "The Power of Lava"
+          ]
+        },
+        {
+          "id": "stop-2",
+          "name": "Brimhaven town & arena",
+          "page": "Brimhaven",
+          "where": "North-west Karamja: Ardougne dock, cart service, fruit-tree patch and agility arena.",
+          "tasks": [
+            "Avast Ardougne!",
+            "Just the Ticket",
+            "Horseless Carriage",
+            "Scourge of Scurvy",
+            "It's a Snap"
+          ]
+        },
+        {
+          "id": "stop-4",
+          "name": "North-west coast & moss giant island",
+          "page": "Karamja",
+          "where": "North-west coast: gold rocks and rope swing to the moss giant island.",
+          "tasks": [
+            "I'm Lichen This!",
+            "Golden Shores"
+          ]
+        },
+        {
+          "id": "stop-5",
+          "name": "Tai Bwo Wannai & jungle",
+          "page": "Tai Bwo Wannai",
+          "where": "Central Karamja: village, hardwood grove, machete exchange and nearby jungle.",
+          "tasks": [
+            "It's a Jungle Ogre",
+            "They Like Me! They Really Like Me!",
+            "Arachnophagia",
+            "I'm a Lumberjack and I'm Okay",
+            "I Sleep All Night and I Work All Day",
+            "That's Not a Knife..."
+          ]
+        },
+        {
+          "id": "stop-6",
+          "name": "Cairn Isle & south-west coast",
+          "page": "Cairn Isle",
+          "where": "South-west Karamja: climb and cross to Cairn Isle; hunting ground and coastal boat are nearby.",
+          "tasks": [
+            "Show That You Cairn",
+            "Hunters of the Horned Graahk",
+            "Thank You, Madam",
+            "Walkies!"
+          ]
+        },
+        {
+          "id": "stop-7",
+          "name": "Eastern coast & shipyard",
+          "page": "Ship Yard",
+          "where": "East Karamja: shipyard, glider landing and nearby coastal resources.",
+          "tasks": [
+            "To Catch a Karambwan",
+            "Falling With Style",
+            "Shipping Out From the Shipyard",
+            "Drop It Like It's Hot",
+            "A Palm For Each Finger"
+          ]
+        },
+        {
+          "id": "stop-8",
+          "name": "Nature altar",
+          "page": "Nature Altar",
+          "where": "South-east of Tai Bwo Wannai, north of Shilo Village.",
+          "tasks": [
+            "At One With Nature",
+            "At One Plus Fifty-Five With Nature"
+          ]
+        },
+        {
+          "id": "stop-9",
+          "name": "Shilo Village",
+          "page": "Shilo Village (location)",
+          "where": "Southern Karamja: gem mine, river shortcut and Slayer masters above the fishing shop.",
+          "tasks": [
+            "Romancing the Stone",
+            "Yes, My Master",
+            "Tread Carefully",
+            "Ten in a Row"
+          ]
+        },
+        {
+          "id": "stop-10",
+          "name": "Kharazi Jungle",
+          "page": "Kharazi Jungle",
+          "where": "Southern tip of Karamja, south of Shilo Village; the dungeon is reached during Legends' Quest.",
+          "tasks": [
+            "I'd Be Kharazi to Eat This",
+            "Deadwing"
+          ]
+        },
+        {
+          "id": "stop-11",
+          "name": "Flexible Karamja stop",
+          "page": "Karamja",
+          "where": "Task permits a choice of island location; combine with a nearby stop using the task's instructions.",
+          "tasks": [
+            "Boxing Clever",
+            "Crunchy Coating"
+          ]
+        },
+        {
+          "id": "extra-11",
+          "name": "Brimhaven Dungeon",
+          "page": "Brimhaven Dungeon",
+          "where": "South-west of Brimhaven. Bring the required entry tools and fee; the dungeon has multiple levels.",
+          "tasks": [
+            "The Roots of All Evil",
+            "Points of No Return",
+            "Stairway to Haven",
+            "Can Opener"
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Hajedy",
+          "page": "Hajedy",
+          "where": "Northern Brimhaven, just south of the Ardougne ferry.",
+          "tasks": [
+            "Horseless Carriage"
+          ],
+          "source": "https://runescape.wiki/w/Hajedy"
+        },
+        {
+          "name": "Vigroy",
+          "page": "Vigroy",
+          "where": "West of the bank in Shilo Village, beside the cart.",
+          "tasks": [
+            "Horseless Carriage"
+          ],
+          "source": "https://runescape.wiki/w/Vigroy"
+        },
+        {
+          "name": "Safta Doc",
+          "page": "Safta Doc",
+          "where": "Beside the calquat-tree patch in Tai Bwo Wannai.",
+          "tasks": [
+            "That's Not a Knife..."
+          ],
+          "source": "https://runescape.wiki/w/Safta_Doc"
+        },
+        {
+          "name": "Duradel",
+          "page": "Duradel",
+          "where": "Above the fishing shop in Shilo Village, one floor above ground; Lapalok replaces him after While Guthix Sleeps.",
+          "tasks": [
+            "Yes, My Master",
+            "Ten in a Row"
+          ],
+          "source": "https://runescape.wiki/w/Duradel"
+        },
+        {
+          "name": "Lapalok",
+          "page": "Lapalok",
+          "where": "Above the fishing shop in Shilo Village, one floor above ground, after While Guthix Sleeps.",
+          "tasks": [
+            "Yes, My Master",
+            "Ten in a Row"
+          ],
+          "source": "https://runescape.wiki/w/Lapalok"
+        },
+        {
+          "name": "Pirate Jackie the Fruit",
+          "page": "Pirate Jackie the Fruit",
+          "where": "At the entrance to the Brimhaven Agility Arena.",
+          "tasks": [
+            "It's a Snap"
+          ],
+          "source": "https://runescape.wiki/w/Pirate_Jackie_the_Fruit"
+        }
+      ],
+      "checked": "2026-12-03"
     },
     {
-      "name": "Town crier",
-      "page": "Town crier",
-      "where": "In Draynor Village. Use the Draynor town crier for this task.",
-      "tasks": [
-        "The Rules of Engagement"
-      ]
+      "area": "Morytania",
+      "groups": [
+        {
+          "id": "stop-0",
+          "name": "Paterdomus & Temple Trekking start",
+          "page": "Paterdomus",
+          "where": "Western entrance to Morytania: temple, River Salve shortcut, Columbarium and east-side trekking start.",
+          "tasks": [
+            "Only Going Forward. We Can't Find Reverse",
+            "Ready? Trek!",
+            "Time Salver",
+            "Just One More Key...",
+            "Trekkin' Ain't Easy"
+          ]
+        },
+        {
+          "id": "stop-1",
+          "name": "Canifis town & allotment",
+          "page": "Canifis",
+          "where": "Town hub: Hair of the Dog inn, its cellar and mushroom patch west of town.",
+          "tasks": [
+            "Dislike-Anthrope",
+            "Brain Bending",
+            "I Wonder How Far It Ghost?",
+            "Fun Guy But Bitter",
+            "Huge Success"
+          ]
+        },
+        {
+          "id": "stop-2",
+          "name": "Werewolf activity area",
+          "page": "Werewolf Agility Course",
+          "where": "South-east of Canifis: agility and skullball entrances require the appropriate ring of charos.",
+          "tasks": [
+            "Cranius Lupus",
+            "They'll Just Throw It Away Again"
+          ]
+        },
+        {
+          "id": "stop-3",
+          "name": "Slayer Tower",
+          "page": "Slayer Tower",
+          "where": "North-west of Canifis. Use stairs to reach the floor specified by each task.",
+          "tasks": [
+            "If It Bleeds...",
+            "The Higher, The Badder",
+            "Whip: It Good"
+          ]
+        },
+        {
+          "id": "stop-4",
+          "name": "Fenkenstrain's experiment cave",
+          "page": "Experiment Cave",
+          "where": "North-east of Canifis, below the graveyard east of Fenkenstrain's castle.",
+          "tasks": [
+            "Lab Clean-up Assistant"
+          ]
+        },
+        {
+          "id": "stop-5",
+          "name": "Haunted Woods & Port Phasmatys farm",
+          "page": "Haunted Woods",
+          "where": "East of Canifis: hollow trees, salamander hunting, fairy ring and the farming patch west of Port Phasmatys.",
+          "tasks": [
+            "Wurt A Bundle",
+            "Who You Gonna Ring?",
+            "Barking Up the Wrong Tree",
+            "Izzy Wizzy Let's Get Lizzy",
+            "Better Than Cursing The Darkness"
+          ]
+        },
+        {
+          "id": "stop-6",
+          "name": "Port Phasmatys",
+          "page": "Port Phasmatys",
+          "where": "Eastern ghost town: docks, ectophial arrival, furnace and Green Ghost inn cellar.",
+          "tasks": [
+            "Charter A Course",
+            "Travelling On The Slime Trail",
+            "The Yeast They Can Do",
+            "Gate Spectre-ations",
+            "The Beer Inn-spectre",
+            "Obvious Forgery"
+          ]
+        },
+        {
+          "id": "stop-7",
+          "name": "Mort Myre & Nature Grotto",
+          "page": "Mort Myre Swamp",
+          "where": "South of Canifis: swamp ghasts, snails, Bloom locations and Nature Grotto.",
+          "tasks": [
+            "Chisellin' Conchiolin",
+            "It's Only Wafer Thin",
+            "Fortified Spirit",
+            "Struck A-Ghast",
+            "Blooming Marvellous",
+            "Shade-Shattering Ka-Bloom",
+            "Thoroughly A-Ghast"
+          ]
+        },
+        {
+          "id": "stop-8",
+          "name": "Mort'ton & Shade Catacombs",
+          "page": "Mort'ton",
+          "where": "South of Mort Myre: Razmire's shop, temple, pyres and Shade Catacombs.",
+          "tasks": [
+            "Flamtaer Will Get You Everywhere",
+            "Plenty Mort Where That Came From",
+            "Ad-Myre The Goods",
+            "Set It On Fiyr"
+          ]
+        },
+        {
+          "id": "stop-9",
+          "name": "Abandoned Mine & Tarn's lair",
+          "page": "Abandoned Mine",
+          "where": "South-west Morytania, west of Mort'ton; mine levels and Tarn's lair are separate interiors.",
+          "tasks": [
+            "Polterheist",
+            "Detarnation"
+          ]
+        },
+        {
+          "id": "stop-10",
+          "name": "Burgh de Rott",
+          "page": "Burgh de Rott",
+          "where": "South of Mort'ton: town, docks and Ramble start.",
+          "tasks": [
+            "Don't Stop Me If I Start To Ramble",
+            "Fremennik Export",
+            "Not Such a Rotten Idea"
+          ]
+        },
+        {
+          "id": "stop-11",
+          "name": "Barrows",
+          "page": "Barrows",
+          "where": "East of Mort'ton. Enter the burial mounds and tunnels for Barrows tasks.",
+          "tasks": [
+            "I Brought Your Stuff Back",
+            "Bros Before Barrows"
+          ]
+        },
+        {
+          "id": "stop-12",
+          "name": "Darkmeyer & Blood Altar route",
+          "page": "Darkmeyer",
+          "where": "North of Meiyerditch; the Blood Altar is reached through the tunnels beneath the region.",
+          "tasks": [
+            "Runecraft Carrier",
+            "As You Might Expect",
+            "On Wings Of Bling"
+          ]
+        },
+        {
+          "id": "stop-13",
+          "name": "Flexible Morytania preparation",
+          "page": "Morytania",
+          "where": "Tasks specify the region rather than a fixed spot, or require several stops. Read the full instructions before gathering ingredients.",
+          "tasks": [
+            "Finding Your Balance",
+            "Raising The Stakes",
+            "As Good As Renew"
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Metarialus",
+          "page": "Metarialus",
+          "where": "In the cellar of The Green Ghost inn in Port Phasmatys.",
+          "tasks": [
+            "The Yeast They Can Do"
+          ],
+          "source": "https://runescape.wiki/w/Metarialus"
+        },
+        {
+          "name": "Razmire Keelgan",
+          "page": "Razmire Keelgan",
+          "where": "In Mort’ton, operating the general store and builders’ merchants. Cure him with serum if needed.",
+          "tasks": [
+            "Flamtaer Will Get You Everywhere",
+            "Ad-Myre The Goods"
+          ],
+          "source": "https://runescape.wiki/w/Razmire_Keelgan"
+        }
+      ],
+      "checked": "2026-12-03"
     },
     {
-      "name": "Wise Old Man",
-      "page": "Wise Old Man",
-      "where": "On the ground floor of the house just north of Draynor bank. His telescope is one floor upstairs.",
-      "tasks": [
-        "Klept-Old-Man-ia",
-        "Eye on the Prize"
-      ]
+      "area": "Seers' Village",
+      "groups": [
+        {
+          "id": "stop-0",
+          "name": "Seers' Village centre & church",
+          "page": "Seers' Village",
+          "where": "Village hub: bank, courthouse, Forester's Arms, church and nearby maple/yew trees.",
+          "tasks": [
+            "Reflax Actions",
+            "Another String to Your Bow",
+            "Happy Hour",
+            "A Seer-ing Light",
+            "I Can Seer My House From Here",
+            "Familiar Fire Familiarity",
+            "See Yew at Five",
+            "The Short of It",
+            "Prayer of Attorney",
+            "Twisted Fire Starter",
+            "Alch-aholic",
+            "It's a Trap! No, Wait, It's a Pie",
+            "Make a Bolt For It",
+            "The Long of It",
+            "Moon Raker"
+          ]
+        },
+        {
+          "id": "stop-1",
+          "name": "Camelot",
+          "page": "Camelot",
+          "where": "East of Seers' Village: King Arthur inside the castle.",
+          "tasks": [
+            "La Morte D'Arthur",
+            "It's Only a Model"
+          ]
+        },
+        {
+          "id": "stop-2",
+          "name": "Sinclair Mansion",
+          "page": "Sinclair Mansion",
+          "where": "North of Camelot: kitchen, garden churn and the shortcut north of the mansion.",
+          "tasks": [
+            "Bunch of Flours",
+            "Sinclair Swirling",
+            "Fleeing the Scene"
+          ]
+        },
+        {
+          "id": "stop-3",
+          "name": "Catherby & White Wolf Mountain coast",
+          "page": "Catherby",
+          "where": "South-east of Camelot: fishing beach, Harry's shop, candle shop and range north of the bank.",
+          "tasks": [
+            "Grand Candle",
+            "Mack Rolled",
+            "At Least It Doesn't Need Walking",
+            "All Your Bass...",
+            "Gonna Need a Bigger Boat",
+            "Gonna Need a Bigger Range",
+            "Water Palaver",
+            "Island Hopper"
+          ]
+        },
+        {
+          "id": "stop-4",
+          "name": "McGrubor's Wood & Galahad",
+          "page": "McGrubor's Wood",
+          "where": "West of Seers' Village: Galahad's small house is outside the western fence; fairy ring is inside the wood.",
+          "tasks": [
+            "Why?",
+            "Stir, Galahad",
+            "Jute Alors!",
+            "Beware of the Dog"
+          ]
+        },
+        {
+          "id": "extra-8",
+          "name": "Coal Trucks",
+          "page": "Coal Trucks",
+          "where": "West of McGrubor's Wood. Mine at the trucks and collect the coal at the depot in Seers' Village.",
+          "tasks": [
+            "King Coal"
+          ]
+        },
+        {
+          "id": "stop-6",
+          "name": "Elemental Workshop",
+          "page": "Elemental Workshop",
+          "where": "Under Seers' Village: enter through the anvil building near the bank.",
+          "tasks": [
+            "Mastering the Elements"
+          ]
+        },
+        {
+          "id": "stop-7",
+          "name": "Sorcerer's Tower",
+          "page": "Sorcerer's Tower",
+          "where": "South of Seers' Village; climb to Thormac on the top floor.",
+          "tasks": [
+            "It's a Slightly Magical Stick."
+          ]
+        },
+        {
+          "id": "stop-8",
+          "name": "Ranging Guild",
+          "page": "Ranging Guild",
+          "where": "South-west of Seers' Village, west of the Sorcerer's Tower.",
+          "tasks": [
+            "Sniper Training",
+            "Arch Archer",
+            "What, No Cuddly Toy?",
+            "At Home on the Range",
+            "Plenty - potion - entiary"
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Galahad",
+          "page": "Galahad",
+          "where": "In the small house just west of McGrubor’s Wood.",
+          "tasks": [
+            "Stir, Galahad"
+          ],
+          "source": "https://runescape.wiki/w/Galahad"
+        },
+        {
+          "name": "King Arthur",
+          "page": "King Arthur",
+          "where": "Inside Camelot castle, east of Seers’ Village.",
+          "tasks": [
+            "La Morte D'Arthur"
+          ],
+          "source": "https://runescape.wiki/w/King_Arthur"
+        },
+        {
+          "name": "Candle-maker",
+          "page": "Candle-maker",
+          "where": "South of Catherby bank in the market square, in front of the vegetable stall.",
+          "tasks": [
+            "Grand Candle"
+          ],
+          "source": "https://runescape.wiki/w/Candle-maker"
+        },
+        {
+          "name": "Thormac",
+          "page": "Thormac",
+          "where": "On the top floor of the Sorcerer’s Tower, south of Seers’ Village.",
+          "tasks": [
+            "It's a Slightly Magical Stick."
+          ],
+          "source": "https://runescape.wiki/w/Thormac"
+        },
+        {
+          "name": "Competition Judge",
+          "page": "Competition Judge",
+          "where": "Inside the Ranging Guild, south-west of Seers’ Village.",
+          "tasks": [
+            "Arch Archer"
+          ],
+          "source": "https://runescape.wiki/w/Competition_Judge"
+        },
+        {
+          "name": "Harry",
+          "page": "Harry",
+          "where": "At Harry’s Fishing Shop in Catherby.",
+          "tasks": [
+            "At Least It Doesn't Need Walking"
+          ],
+          "source": "https://runescape.wiki/w/Harry"
+        },
+        {
+          "name": "Ticket merchants",
+          "page": "Ranging Guild Ticket Exchange",
+          "where": "In the western corner of the Ranging Guild, south-west of Seers’ Village.",
+          "tasks": [
+            "What, No Cuddly Toy?"
+          ],
+          "source": "https://runescape.wiki/w/Ranging_Guild_Ticket_Exchange"
+        }
+      ],
+      "checked": "2026-12-03"
     },
     {
-      "name": "Father Urhney",
-      "page": "Father Urhney",
-      "where": "In his shack in Lumbridge Swamp, south of the Zanaris shed.",
-      "tasks": [
-        "I Can't Hear Dead People"
-      ]
+      "area": "Tirannwn",
+      "groups": [
+        {
+          "id": "stop-0",
+          "name": "Underground Pass & Well of Voyage",
+          "page": "Underground Pass (dungeon)",
+          "where": "Eastern approach to Tirannwn: Klank and Iban's followers are inside the pass; the Well of Voyage is at its western end.",
+          "tasks": [
+            "Iban You from Hurting Me!",
+            "Driven, Underground",
+            "Stranger and Stranger"
+          ]
+        },
+        {
+          "id": "stop-1",
+          "name": "Arandar mountain pass",
+          "page": "Arandar",
+          "where": "North-east Tirannwn: gate and nearby limestone rocks.",
+          "tasks": [
+            "Arandar-bout Way",
+            "Lime Ordeal"
+          ]
+        },
+        {
+          "id": "stop-2",
+          "name": "Lletya",
+          "page": "Lletya",
+          "where": "South-east Isafdar: village, Gwir and fruit-tree patch.",
+          "tasks": [
+            "Blowing Your Own Trumpet",
+            "Papa Pawya"
+          ]
+        },
+        {
+          "id": "stop-3",
+          "name": "Tyras Camp & Elf Camp",
+          "page": "Tyras Camp",
+          "where": "Western Tirannwn: Tyras Camp on the coast, then Elf Camp to the north-east.",
+          "tasks": [
+            "Tyrassed to Impress",
+            "An Act of War",
+            "Sharks are Good for the Elf"
+          ]
+        },
+        {
+          "id": "stop-4",
+          "name": "Poison Waste & Warped dungeon",
+          "page": "Poison Waste",
+          "where": "Southern Tirannwn: fairy ring DLR, tar collection and Warped Poison Waste Dungeon.",
+          "tasks": [
+            "Fairy Liquid",
+            "Sick and Twisted",
+            "Harrowed Lands"
+          ]
+        },
+        {
+          "id": "stop-5",
+          "name": "Temple of Light & Death Altar",
+          "page": "Temple of Light",
+          "where": "Eastern Tirannwn, beneath the mountains: temple and altar tasks require its quest access.",
+          "tasks": [
+            "Casting Shadows",
+            "Pretty and Witty and Dead",
+            "Light Transit"
+          ]
+        },
+        {
+          "id": "stop-6",
+          "name": "Isafdar woodland & travel",
+          "page": "Isafdar",
+          "where": "Forest paths between camps, Lletya and the lodestone. Traps and mobile NPCs have several positions; check each task's directions.",
+          "tasks": [
+            "The Motherlode",
+            "Leaf Me Alone",
+            "Stand Still, Eluned!",
+            "Bowing Out and About",
+            "Gnome Roaming",
+            "Mufflebirds",
+            "The Circle of Life"
+          ]
+        },
+        {
+          "id": "stop-7",
+          "name": "Prifddinas Amlodd",
+          "page": "Amlodd district",
+          "where": "North-west Prifddinas: Summoning obelisk, crater and Lord Amlodd.",
+          "tasks": [
+            "Sing-Along-a-Seren Verse 1",
+            "Thank You, Deer",
+            "Casting a Shadow"
+          ]
+        },
+        {
+          "id": "stop-8",
+          "name": "Prifddinas Hefin",
+          "page": "Hefin district",
+          "where": "Northern Prifddinas: agility course and cleansing cathedral.",
+          "tasks": [
+            "Sing-Along-a-Seren Verse 4",
+            "Hefin And Puffin'",
+            "Long Way From Home",
+            "A Clean Slate"
+          ]
+        },
+        {
+          "id": "stop-9",
+          "name": "Prifddinas Meilyr",
+          "page": "Meilyr district",
+          "where": "North-east Prifddinas: farming patch, potion supplies and resource-dungeon entrance.",
+          "tasks": [
+            "Sing-Along-a-Seren Verse 6",
+            "Ace of Dungeons"
+          ]
+        },
+        {
+          "id": "stop-10",
+          "name": "Prifddinas Crwys",
+          "page": "Crwys district",
+          "where": "Eastern Prifddinas: trees and farming plots.",
+          "tasks": [
+            "Sing-Along-a-Seren Verse 3",
+            "Respect your Elders"
+          ]
+        },
+        {
+          "id": "stop-11",
+          "name": "Prifddinas Cadarn & Max Guild",
+          "page": "Cadarn district",
+          "where": "South-east Prifddinas: Cadarn elves, grimoire and the Max Guild garden.",
+          "tasks": [
+            "Sing-Along-a-Seren Verse 2",
+            "Cadarn Tootin'",
+            "99 With a Flake"
+          ]
+        },
+        {
+          "id": "stop-12",
+          "name": "Prifddinas Trahaearn",
+          "page": "Trahaearn district",
+          "where": "Southern Prifddinas: mining rocks and Trahaearn elves.",
+          "tasks": [
+            "Sing-Along-a-Seren Verse 7",
+            "Robot of Sherwood"
+          ]
+        },
+        {
+          "id": "stop-13",
+          "name": "Prifddinas Ithell",
+          "page": "Ithell district",
+          "where": "South-west Prifddinas: harps, soft clay, loom and crystal singing bowl.",
+          "tasks": [
+            "Brace for Additional Impact",
+            "B Sharp, Not Flat",
+            "Weave Come a Long Way",
+            "Xena-Phile"
+          ]
+        },
+        {
+          "id": "stop-14",
+          "name": "Prifddinas Iorwerth",
+          "page": "Iorwerth district",
+          "where": "Western Prifddinas: warriors and prayer altar.",
+          "tasks": [
+            "Sing-Along-a-Seren Verse 5",
+            "Because You're Iorwerth It",
+            "What a Rush",
+            "Can I Have Some Morvran?",
+            "Properly Metal"
+          ]
+        },
+        {
+          "id": "stop-15",
+          "name": "Tower of Voices & city-wide errands",
+          "page": "Tower of Voices",
+          "where": "Central Prifddinas. Seren is upstairs; elf-clan visits, implings and from-scratch potions can require multiple districts.",
+          "tasks": [
+            "The Diplomatic Approach",
+            "A Face in the Clouds",
+            "Disco Impling",
+            "The Crested Guest is Best",
+            "The Expensive Range"
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Klank",
+          "page": "Klank",
+          "where": "On the bottom level of the Underground Pass, in the dwarven camp.",
+          "tasks": [
+            "Driven, Underground"
+          ],
+          "source": "https://runescape.wiki/w/Klank"
+        },
+        {
+          "name": "Gwir",
+          "page": "Gwir",
+          "where": "On the ground floor of the building containing the Seren altar in Lletya.",
+          "tasks": [
+            "Blowing Your Own Trumpet"
+          ],
+          "source": "https://runescape.wiki/w/Gwir"
+        },
+        {
+          "name": "Eluned",
+          "page": "Eluned",
+          "where": "Travels between the magic trees south-west of Lletya and the clearing north-east of Tyras Camp. Availability changes after The Light Within; use Ilfeen for the task if needed.",
+          "tasks": [
+            "Stand Still, Eluned!",
+            "Light Transit"
+          ],
+          "source": "https://runescape.wiki/w/Eluned"
+        },
+        {
+          "name": "Ilfeen",
+          "page": "Ilfeen",
+          "where": "Roams between the clearing south-east of Elf Camp and the clearing east of the catapult. Moves permanently to Lletya during The Prisoner of Glouphrie.",
+          "tasks": [
+            "Stand Still, Eluned!"
+          ],
+          "source": "https://runescape.wiki/w/Ilfeen"
+        },
+        {
+          "name": "Lord Amlodd",
+          "page": "Lord Amlodd",
+          "where": "In the Amlodd district, north-west Prifddinas, by the Summoning obelisk.",
+          "tasks": [
+            "Thank You, Deer"
+          ],
+          "source": "https://runescape.wiki/w/Lord_Amlodd"
+        },
+        {
+          "name": "Morvran",
+          "page": "Morvran",
+          "where": "In the Iorwerth district of Prifddinas, south-west of the lodestone, beside Rush of Blood.",
+          "tasks": [
+            "Can I Have Some Morvran?"
+          ],
+          "source": "https://runescape.wiki/w/Morvran"
+        },
+        {
+          "name": "Seren",
+          "page": "Seren",
+          "where": "Upstairs in the Tower of Voices at the centre of Prifddinas, after the relevant quest access.",
+          "tasks": [
+            "A Face in the Clouds",
+            "The Crested Guest is Best"
+          ],
+          "source": "https://runescape.wiki/w/Seren"
+        },
+        {
+          "name": "Gorajo hoardstalker",
+          "page": "Gorajo hoardstalker",
+          "where": "Inside the Gorajo Hoardstalker Dungeon in the Meilyr district of Prifddinas.",
+          "tasks": [
+            "Ace of Dungeons"
+          ],
+          "source": "https://runescape.wiki/w/Gorajo_hoardstalker"
+        },
+        {
+          "name": "Eight clan leaders",
+          "page": "Elven clan leader",
+          "where": "Visit each leader in their Prifddinas clan district: Amlodd, Cadarn (Arianwyn), Crwys, Hefin, Iorwerth (Iestin Edern), Ithell, Meilyr and Trahaearn. Speak until the first chat options appear.",
+          "tasks": [
+            "The Diplomatic Approach"
+          ],
+          "source": "https://runescape.wiki/w/Elven_clan_leader"
+        }
+      ],
+      "checked": "2026-12-03"
     },
     {
-      "name": "Archmage Sedridor",
-      "page": "Archmage Sedridor",
-      "where": "At his desk on the south side of the Wizards’ Tower, two floors above ground level.",
-      "tasks": [
-        "What Is This Place?"
-      ]
+      "area": "Underworld",
+      "groups": [
+        {
+          "id": "stop-0",
+          "name": "Um ritual site",
+          "page": "Um ritual site",
+          "where": "North of the City of Um, across the bridge from the city centre.",
+          "tasks": [
+            "Don't Lose Your Focus",
+            "Lesser Ritualist",
+            "I'm Ready to Believe You!",
+            "Mourning Ritual",
+            "Glyph it a Try",
+            "Down with the Disturbances"
+          ]
+        },
+        {
+          "id": "stop-1",
+          "name": "Um smithy",
+          "page": "City of Um",
+          "where": "Eastern City of Um: smithy for equipment upgrades and smelting; Thalmund visits on Wednesdays.",
+          "tasks": [
+            "Basic Soul Forgery",
+            "Advanced Soul Forgery",
+            "Necro Necronium",
+            "He's My Berry Pie"
+          ]
+        },
+        {
+          "id": "stop-2",
+          "name": "Um shops & spinning wheel",
+          "page": "City of Um",
+          "where": "City centre: Lupe's supplies, spinning wheel and convenient preparation space for inks and potions.",
+          "tasks": [
+            "The One Stop Occultist's Shop",
+            "Poltergeist Pen Pal",
+            "A Grave Concoction",
+            "A Fungal Fun Ghoul",
+            "Passing the Test"
+          ]
+        },
+        {
+          "id": "stop-3",
+          "name": "Um fishing docks & tavern",
+          "page": "The Last Call",
+          "where": "The Last Call tavern and nearby City of Um fishing waters.",
+          "tasks": [
+            "Do You Like Jazz?",
+            "Food for the Sole",
+            "B.Y.O.B."
+          ]
+        },
+        {
+          "id": "stop-4",
+          "name": "Um farming patch",
+          "page": "City of Um",
+          "where": "Use the mushroom patch in the City of Um for the morchella task.",
+          "tasks": [
+            "Isn't Mushroom Down Here"
+          ]
+        },
+        {
+          "id": "stop-5",
+          "name": "Um viewpoints, river & owls",
+          "page": "City of Um",
+          "where": "City of Um exploration: viewpoints, River Noumenon crossing and owl locations around the city.",
+          "tasks": [
+            "A View to Die For",
+            "Dying to Get In",
+            "A Sorrow State of Affairs",
+            "Owl Be Seeing You"
+          ]
+        },
+        {
+          "id": "stop-6",
+          "name": "Um runecrafting & prayer access",
+          "page": "City of Um",
+          "where": "Use the City of Um runecrafting access for Necromancy runes; Selene teaches Necromancy prayers in the city.",
+          "tasks": [
+            "A Prayer for the Dying",
+            "Nobody Tell Guthix",
+            "Tis Merely a Flesh Rune",
+            "My, My, Miasma"
+          ]
+        },
+        {
+          "id": "stop-7",
+          "name": "Trollgrav detour",
+          "page": "Trollgrav",
+          "where": "Outside Um: ghostly trolls are inside Trollgrav's cave entrance near Burthorpe.",
+          "tasks": [
+            "And They Called Him Weapon Poison+++"
+          ]
+        },
+        {
+          "id": "stop-9",
+          "name": "Soul altar detour",
+          "page": "Soul Altar",
+          "where": "Outside Um: the soul altar is in the Imperial district of Menaphos.",
+          "tasks": [
+            "Fetch Me Their Souls"
+          ]
+        },
+        {
+          "id": "stop-10",
+          "name": "Sanctum of Rebirth",
+          "page": "Sanctum of Rebirth",
+          "where": "Use the Sanctum of Rebirth entrance; speak to Mekhat within the sanctum.",
+          "tasks": [
+            "A Game of Cat and Amascut"
+          ]
+        },
+        {
+          "id": "stop-11",
+          "name": "Combat & flexible Um stops",
+          "page": "City of Um",
+          "where": "Combat targets and mobile implings may require a separate stop; task text states when the action must be within Um.",
+          "tasks": [
+            "My Skeleton Can Beat Up Your Skeleton",
+            "Damage Without Consequences",
+            "Command & Calcium",
+            "Bone-a Fide Shield",
+            "My Undead Can Beat Up Your Undead",
+            "We All Bloat Down Here",
+            "Ghost Hunter",
+            "Volley Ghoul"
+          ]
+        },
+        {
+          "id": "extra-11",
+          "name": "Ungael ritual site",
+          "page": "Ungael ritual site",
+          "where": "Outside Um: use the Ungael Teleport incantation to reach this separate ritual site.",
+          "tasks": [
+            "Undead to Rites"
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Lupe",
+          "page": "Lupe",
+          "where": "At Lupe’s Soul Supplies in the City of Um.",
+          "tasks": [
+            "The One Stop Occultist's Shop",
+            "A View to Die For"
+          ],
+          "source": "https://runescape.wiki/w/Lupe"
+        },
+        {
+          "name": "Selene",
+          "page": "Selene",
+          "where": "Inside the chapel in the south-east corner of the City of Um.",
+          "tasks": [
+            "A Prayer for the Dying",
+            "A Sorrow State of Affairs"
+          ],
+          "source": "https://runescape.wiki/w/Selene"
+        },
+        {
+          "name": "Thalmund",
+          "page": "Thalmund",
+          "where": "At the Um smithy on Wednesdays, 00:00–23:59 game time, on members worlds.",
+          "tasks": [
+            "He's My Berry Pie"
+          ],
+          "source": "https://runescape.wiki/w/Thalmund"
+        },
+        {
+          "name": "Mekhat",
+          "page": "Mekhat",
+          "where": "Beside the treasure chest after defeating Nakatra in the Sanctum of Rebirth; bring catspeak ability.",
+          "tasks": [
+            "A Game of Cat and Amascut"
+          ],
+          "source": "https://runescape.wiki/w/Mekhat"
+        }
+      ],
+      "checked": "2026-12-03"
     },
     {
-      "name": "Beefy Bill",
-      "page": "Beefy Bill",
-      "where": "In the cow field north of the Lumbridge windmill. Talk to him or use an item on him to bank it.",
-      "tasks": [
-        "Where's The Beef?"
-      ]
+      "area": "Varrock",
+      "groups": [
+        {
+          "id": "stop-0",
+          "name": "Varrock square & western shops",
+          "page": "Varrock",
+          "where": "Central Varrock: square, Thessalia and the Apothecary south-west of the square.",
+          "tasks": [
+            "Strike a Pose",
+            "Read All About It",
+            "Dog and Bone",
+            "Double-strength Weaksauce",
+            "Like a Varrocket"
+          ]
+        },
+        {
+          "id": "stop-1",
+          "name": "Varrock south-east shops & anvil",
+          "page": "Aubury's Rune Shop",
+          "where": "South-east Varrock: Aubury, adjacent anvils, fancy-dress shop and Dimintheis's nearby house.",
+          "tasks": [
+            "Essential Facilitator",
+            "Lighten Up",
+            "Put Your Smithing Hat On",
+            "Battle of the Elements",
+            "Hand-Me-Downs",
+            "A Bolt from the Bane"
+          ]
+        },
+        {
+          "id": "stop-2",
+          "name": "Varrock east: museum, church & housing",
+          "page": "Varrock Museum",
+          "where": "East/north-east Varrock: museum, Saradominist church and estate agent south of the museum.",
+          "tasks": [
+            "Relocation, Relocation, Relocation",
+            "It Belongs in a Museum",
+            "Jackanory",
+            "Kudos on the Kudos!",
+            "Make a House a Home"
+          ]
+        },
+        {
+          "id": "stop-3",
+          "name": "Varrock Palace & garden",
+          "page": "Varrock Palace",
+          "where": "North of the square: palace courtyard, gardens and guard towers.",
+          "tasks": [
+            "King of the Castle",
+            "Royale With Thieve",
+            "Master Scrumper",
+            "It All Adze Up"
+          ]
+        },
+        {
+          "id": "stop-4",
+          "name": "Varrock Sewers",
+          "page": "Varrock Sewers",
+          "where": "Enter by the manhole north-east of the palace; follow sewer passages to spiders, moss giants and resource dungeon.",
+          "tasks": [
+            "Stick the Knife In",
+            "With a Ten-foot Pole",
+            "Can't Make an Omelette",
+            "Security Isn't a Dirty Word",
+            "Arborehole"
+          ]
+        },
+        {
+          "id": "stop-5",
+          "name": "South Varrock & Champions' Guild",
+          "page": "Champions' Guild",
+          "where": "South of the city: west/south-east mines, fence shortcut and bush patch west of the Champions' Guild.",
+          "tasks": [
+            "Doing the Ironing",
+            "Jumping-off Point",
+            "No Good to Me Alive",
+            "Champion!",
+            "Burning Bush"
+          ]
+        },
+        {
+          "id": "stop-6",
+          "name": "Grand Exchange & Cooks' Guild",
+          "page": "Grand Exchange",
+          "where": "North-west Varrock: Grand Exchange shortcuts/spirit tree, Cooks' Guild to the south-west and Gertrude's house farther south.",
+          "tasks": [
+            "Point of En-tree",
+            "A Lick of Paint",
+            "For Fast Transactions",
+            "Faster, Pussycat! Kill! Kill!",
+            "Who Ate All the Pie?",
+            "Red, Red Pies of Summer"
+          ]
+        },
+        {
+          "id": "stop-7",
+          "name": "Barbarian Village & Stronghold",
+          "page": "Barbarian Village",
+          "where": "West of Varrock: pottery, fishing on the river and Stronghold of Security under the village.",
+          "tasks": [
+            "Making Learning Fun!",
+            "Pot Stop",
+            "Sherpa's Delight",
+            "Unlocking Your Emotions",
+            "Intersceptre"
+          ]
+        },
+        {
+          "id": "stop-8",
+          "name": "Edgeville",
+          "page": "Edgeville",
+          "where": "North-west of Varrock: dungeon trapdoor south of the bank, Vannaka in southern ruins and canoe on the river.",
+          "tasks": [
+            "On the Ragged Edge",
+            "Challenge Vannaka",
+            "Dial V For Varrock",
+            "The Body Shop",
+            "Waka-Waka-Waka",
+            "Living on the Edge"
+          ]
+        },
+        {
+          "id": "stop-9",
+          "name": "Chaos Tunnels & Dagon'hai",
+          "page": "Chaos Tunnels",
+          "where": "Separate underground trips: Chaos Tunnels for Bork; the Dagon'hai tunnel entrance is east of Varrock.",
+          "tasks": [
+            "What Lies Below? (Medium Varrock achievement)",
+            "Stick a Bork In Him, He's Done",
+            "Mind Your Back"
+          ]
+        },
+        {
+          "id": "stop-10",
+          "name": "Earth altar & Fort Forinthry",
+          "page": "Earth Altar",
+          "where": "North-east of Varrock: earth altar south of the lumber-yard area and Fort Forinthry farther north.",
+          "tasks": [
+            "Plank You Very Much",
+            "Journey to the Centre of the Earth Altar",
+            "Promised the Earth",
+            "My Fort Smells of Syrup",
+            "Engage",
+            "A Ton of Earth"
+          ]
+        },
+        {
+          "id": "stop-11",
+          "name": "Dig Site, rift & Paterdomus road",
+          "page": "Archaeology Campus",
+          "where": "East of Varrock: Dig Site/Archaeology Campus, A Soul's Bane rift and limestone near Paterdomus.",
+          "tasks": [
+            "Limey",
+            "You Wouldn't Like Me When I'm Angry",
+            "Return to Senntisten",
+            "Splitting Headache"
+          ]
+        },
+        {
+          "id": "stop-12",
+          "name": "Soul Wars detour",
+          "page": "Soul Wars",
+          "where": "Outside Varrock: enter Soul Wars from its portal in Edgeville.",
+          "tasks": [
+            "Nomadness"
+          ]
+        },
+        {
+          "id": "extra-13",
+          "name": "Player-owned house preparation",
+          "page": "Player-owned house",
+          "where": "Use a player-owned house with the specified lectern; this task does not have a fixed Varrock street location.",
+          "tasks": [
+            "Keeping Tabs on Varrock"
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Thessalia",
+          "page": "Thessalia",
+          "where": "At Thessalia’s clothes shop south-west of Varrock square.",
+          "tasks": [
+            "Strike a Pose"
+          ],
+          "source": "https://runescape.wiki/w/Thessalia"
+        },
+        {
+          "name": "Aubury",
+          "page": "Aubury",
+          "where": "In Aubury’s Rune Shop in south-east Varrock, just south of the eastern bank.",
+          "tasks": [
+            "Essential Facilitator",
+            "Put Your Smithing Hat On"
+          ],
+          "source": "https://runescape.wiki/w/Aubury"
+        },
+        {
+          "name": "Curator Haig Halen",
+          "page": "Curator Haig Halen",
+          "where": "On the ground floor of Varrock Museum, in north-east Varrock.",
+          "tasks": [
+            "It Belongs in a Museum"
+          ],
+          "source": "https://runescape.wiki/w/Curator_Haig_Halen"
+        },
+        {
+          "name": "Elsie",
+          "page": "Elsie",
+          "where": "Upstairs, one floor above ground, in the Saradominist church in north-east Varrock.",
+          "tasks": [
+            "Jackanory"
+          ],
+          "source": "https://runescape.wiki/w/Elsie"
+        },
+        {
+          "name": "Apothecary",
+          "page": "Apothecary",
+          "where": "Inside the potion shop in south-west Varrock.",
+          "tasks": [
+            "Double-strength Weaksauce"
+          ],
+          "source": "https://runescape.wiki/w/Apothecary"
+        },
+        {
+          "name": "Gertrude",
+          "page": "Gertrude",
+          "where": "In the small house west of Varrock, south of the Cooks’ Guild.",
+          "tasks": [
+            "A Lick of Paint",
+            "Faster, Pussycat! Kill! Kill!"
+          ],
+          "source": "https://runescape.wiki/w/Gertrude"
+        },
+        {
+          "name": "Vannaka",
+          "page": "Vannaka",
+          "where": "At the Edgeville Mausoleum ruins south of the bank, or just inside Edgeville Dungeon.",
+          "tasks": [
+            "Challenge Vannaka"
+          ],
+          "source": "https://runescape.wiki/w/Vannaka"
+        },
+        {
+          "name": "Fancy-dress shop owner",
+          "page": "Fancy-dress shop owner",
+          "where": "In the Fancy Clothes Store in south-east Varrock, south of the east gate.",
+          "tasks": [
+            "Lighten Up"
+          ],
+          "source": "https://runescape.wiki/w/Fancy-dress_shop_owner"
+        },
+        {
+          "name": "Orlando Smith",
+          "page": "Orlando Smith",
+          "where": "Downstairs by the central staircase in Varrock Museum. Mark Brodie replaces him during/after The World Wakes.",
+          "tasks": [
+            "It Belongs in a Museum",
+            "Kudos on the Kudos!"
+          ],
+          "source": "https://runescape.wiki/w/Orlando_Smith"
+        },
+        {
+          "name": "Mark Brodie",
+          "page": "Mark Brodie",
+          "where": "Downstairs by the central staircase in Varrock Museum, during/after The World Wakes.",
+          "tasks": [
+            "It Belongs in a Museum",
+            "Kudos on the Kudos!"
+          ],
+          "source": "https://runescape.wiki/w/Mark_Brodie"
+        },
+        {
+          "name": "Romily Weaklax",
+          "page": "Romily Weaklax",
+          "where": "Inside the Cooks’ Guild, south-west of the Grand Exchange; meet the guild’s entry requirements.",
+          "tasks": [
+            "Who Ate All the Pie?"
+          ],
+          "source": "https://runescape.wiki/w/Romily_Weaklax"
+        },
+        {
+          "name": "Estate agent",
+          "page": "Estate agent",
+          "where": "For the Varrock tasks, use the estate agent in eastern Varrock, south of the museum.",
+          "tasks": [
+            "Relocation, Relocation, Relocation",
+            "Make a House a Home"
+          ],
+          "source": "https://runescape.wiki/w/Estate_agent"
+        },
+        {
+          "name": "Dimintheis",
+          "page": "Dimintheis",
+          "where": "In his house south of Varrock’s east gate, north of the clothes shop in the fenced-off area.",
+          "tasks": [
+            "Hand-Me-Downs"
+          ],
+          "source": "https://runescape.wiki/w/Dimintheis"
+        },
+        {
+          "name": "Zimberfizz",
+          "page": "Zimberfizz",
+          "where": "In the Soul Wars lobby, reached through the Edgeville portal. Zanik takes over the reward shop after Nomad’s Elegy.",
+          "tasks": [
+            "Nomadness"
+          ],
+          "source": "https://runescape.wiki/w/Zimberfizz"
+        },
+        {
+          "name": "Zanik",
+          "page": "Zanik",
+          "where": "For this task, use the Soul Wars reward shop after Nomad’s Elegy, reached through the Edgeville portal.",
+          "tasks": [
+            "Nomadness"
+          ],
+          "source": "https://runescape.wiki/w/Zanik"
+        },
+        {
+          "name": "Oziach",
+          "page": "Oziach",
+          "where": "In his small house just north-west of Edgeville.",
+          "tasks": [
+            "The Body Shop"
+          ],
+          "source": "https://runescape.wiki/w/Oziach"
+        },
+        {
+          "name": "Benny",
+          "page": "Benny",
+          "where": "Near Baraek’s fur stall in Varrock square, carrying a newspaper backpack.",
+          "tasks": [
+            "Read All About It"
+          ],
+          "source": "https://runescape.wiki/w/Benny"
+        },
+        {
+          "name": "Stray dogs",
+          "page": "Stray dog",
+          "where": "Roam the southern streets of Varrock. An adopted pet stray dog also counts.",
+          "tasks": [
+            "Dog and Bone"
+          ],
+          "source": "https://runescape.wiki/w/Stray_dog"
+        }
+      ],
+      "checked": "2026-12-03"
+    },
+    {
+      "area": "Wilderness",
+      "groups": [
+        {
+          "id": "stop-0",
+          "name": "Edgeville preparations & entry",
+          "page": "Edgeville",
+          "where": "South of the Wilderness wall: noticeboard, Vala, Erskine and Mami Rimba. Follow each task for its required destination after preparing here.",
+          "tasks": [
+            "Highway to the Danger Zone!",
+            "Take a Potato Chip...and Eat it!",
+            "Ex-posing Yourself",
+            "Contract Killer",
+            "Smooth Bakriminel"
+          ]
+        },
+        {
+          "id": "stop-1",
+          "name": "Southern Wilderness & Chaos Tunnels",
+          "page": "Chaos Tunnels",
+          "where": "Low-level Wilderness north of Edgeville; fissures lead into the Chaos Tunnels.",
+          "tasks": [
+            "Taking the Subway",
+            "Unlocked and Loded",
+            "Wet and Wildy"
+          ]
+        },
+        {
+          "id": "stop-2",
+          "name": "Chaos temples, Boneyard & switches",
+          "page": "Wilderness",
+          "where": "Central/eastern Wilderness: the task text gives the temple level, salamander area or switch location.",
+          "tasks": [
+            "Chaosteo",
+            "Ten-uous Link",
+            "Doyouthinkhesaurus"
+          ]
+        },
+        {
+          "id": "stop-3",
+          "name": "Bandit Camp",
+          "page": "Bandit Camp (Wilderness)",
+          "where": "Western Wilderness: Noterazzo's store and Fat Tony's cooking area.",
+          "tasks": [
+            "Notatrivialtask",
+            "A Pizza the Loot"
+          ]
+        },
+        {
+          "id": "stop-4",
+          "name": "Western Ruins & farming patch",
+          "page": "Wilderness herb patch",
+          "where": "Western Wilderness: herb patch and Western Ruins flower patch. From-scratch potions may require gathering at several stops.",
+          "tasks": [
+            "Liquid Luck",
+            "What Potion?",
+            "The Root of the Problem",
+            "Come At Me, Bro!"
+          ]
+        },
+        {
+          "id": "stop-5",
+          "name": "Lava Maze & King Black Dragon approach",
+          "page": "Lava Maze",
+          "where": "North-west/central Wilderness: maze chest, nearby lava strykewyrms and the Wilderness KBD artefact entrance.",
+          "tasks": [
+            "Filthy Rich",
+            "I'm the King of the Wild!",
+            "Lava Palava"
+          ]
+        },
+        {
+          "id": "stop-6",
+          "name": "Forinthry Dungeon",
+          "page": "Forinthry Dungeon",
+          "where": "Enter the revenant dungeon through one of its Wilderness entrances.",
+          "tasks": [
+            "Rev-enge!"
+          ]
+        },
+        {
+          "id": "stop-7",
+          "name": "Mage Arena & agility course",
+          "page": "Mage Arena",
+          "where": "North-west deep Wilderness: arena/bank chamber and agility course farther west.",
+          "tasks": [
+            "Hardcore Parkour",
+            "A Barrel of Staffs"
+          ]
+        },
+        {
+          "id": "stop-8",
+          "name": "Rogues' Castle, axe hut & deep ruins",
+          "page": "Rogues' Castle",
+          "where": "North-east deep Wilderness: Rogues’ Castle, the magic axe hut and Chaos Elemental area.",
+          "tasks": [
+            "Don't Axe for Permission",
+            "I'm Just Bor-rogue-ing it",
+            "PUrE a ChAoS oF cOrPsE!"
+          ]
+        },
+        {
+          "id": "stop-9",
+          "name": "Eastern coast: charming moths",
+          "page": "Charming moth",
+          "where": "East coast of the Wilderness near Daemonheim.",
+          "tasks": [
+            "Harming Moths"
+          ]
+        },
+        {
+          "id": "stop-10",
+          "name": "Wilderness-wide errands",
+          "page": "Wilderness",
+          "where": "Cape merchants and teleport obelisks have multiple positions; choose the route and merchant using the full task guide.",
+          "tasks": [
+            "Hold My Beer While I PK This Guy",
+            "Nerves of Stele"
+          ]
+        },
+        {
+          "id": "extra-11",
+          "name": "Edgeville Dungeon & air obelisk",
+          "page": "Obelisk of Air",
+          "where": "Enter Edgeville Dungeon, continue through its Wilderness section and climb the ladder to the air obelisk.",
+          "tasks": [
+            "There's Magic in the Air"
+          ]
+        },
+        {
+          "id": "extra-12",
+          "name": "Dark Warriors’ Fortress: spirit realm",
+          "page": "Dark Warriors' Fortress",
+          "where": "Use Jennica’s ring at the portal inside the Dark Warriors’ Fortress in level 14 Wilderness to reach the tormented wraith.",
+          "tasks": [
+            "Cement His Torment"
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Vala",
+          "page": "Vala",
+          "where": "North-east of Edgeville bank, by the Wilderness wall.",
+          "tasks": [
+            "Ex-posing Yourself",
+            "Notatrivialtask"
+          ],
+          "source": "https://runescape.wiki/w/Vala"
+        },
+        {
+          "name": "Noterazzo",
+          "page": "Noterazzo",
+          "where": "At Bandit Duty Free in the Wilderness Bandit Camp.",
+          "tasks": [
+            "Notatrivialtask"
+          ],
+          "source": "https://runescape.wiki/w/Noterazzo"
+        },
+        {
+          "name": "Chamber guardian",
+          "page": "Chamber guardian",
+          "where": "In the Mage Arena’s bank-side chamber; jump into the sparkling pool after completing Mage Arena.",
+          "tasks": [
+            "A Barrel of Staffs"
+          ],
+          "source": "https://runescape.wiki/w/Chamber_guardian"
+        },
+        {
+          "name": "Fat Tony",
+          "page": "Fat Tony",
+          "where": "At the cooking area in the Wilderness Bandit Camp.",
+          "tasks": [
+            "A Pizza the Loot"
+          ],
+          "source": "https://runescape.wiki/w/Fat_Tony"
+        },
+        {
+          "name": "Erskine",
+          "page": "Erskine",
+          "where": "Near the Wilderness wall in Edgeville.",
+          "tasks": [
+            "Contract Killer"
+          ],
+          "source": "https://runescape.wiki/w/Erskine"
+        },
+        {
+          "name": "Mami Rimba",
+          "page": "Mami Rimba",
+          "where": "Near the Wilderness wall, north-west of Edgeville.",
+          "tasks": [
+            "Smooth Bakriminel"
+          ],
+          "source": "https://runescape.wiki/w/Mami_Rimba"
+        },
+        {
+          "name": "Wilderness cape merchants",
+          "page": "Cape merchant",
+          "where": "Several merchants offer banking in the Wilderness; Darren is by the ladder near the Lava Maze KBD entrance. Choose one using the location guide.",
+          "tasks": [
+            "Hold My Beer While I PK This Guy"
+          ],
+          "source": "https://runescape.wiki/w/Cape_merchant"
+        }
+      ],
+      "checked": "2026-12-03"
     }
   ]
 }

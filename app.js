@@ -2360,7 +2360,7 @@
 				setAssistStatus("Assist: any option works on this screen — pick whichever you like.");
 			} else if (allMatches.length) {
 				drawOptionBoxes(allMatches, pos, img);
-				setAssistStatus((dialogReader.usingButtonFallback ? "Assist: button fallback v4.13 — highlighted \"" : "Assist: highlighted \"") +
+				setAssistStatus((dialogReader.usingButtonFallback ? "Assist: button fallback v4.14 — highlighted \"" : "Assist: highlighted \"") +
 					(allMatches[0].text || ("option " + (dlg.opts.indexOf(allMatches[0]) + 1))) + "\"" +
 					(matchedTarget.subIndex !== null ? " (sub-step)" : ""));
 			} else {

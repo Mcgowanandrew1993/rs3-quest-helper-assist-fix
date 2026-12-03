@@ -1,8 +1,10 @@
 # RS3 Quest Helper: Assist fixes
 
-An unofficial fork of [Kiddsh9331/rs3-quest-helper](https://github.com/Kiddsh9331/rs3-quest-helper). Current patch version: **4.13**.
+An unofficial fork of [Kiddsh9331/rs3-quest-helper](https://github.com/Kiddsh9331/rs3-quest-helper). Current patch version: **4.14**.
 
 ## Changes
+
+- v4.14: extend location/activity groups to all 619 tasks across all 13 areas, with NPC directions and existing in-helper information links. Multi-location tasks, mobile NPCs and generated dungeon rooms are labelled explicitly; wiki order remains available.
 
 - v4.13: audit all 52 tier tables and 620 individual task pages after the
   2 December 2026 update. Exclude the retired Herald the Dawn entry, leaving

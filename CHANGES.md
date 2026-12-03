@@ -127,3 +127,7 @@ Browser tests from both HTTP and file-backed origins recognise the real Imp
 Catcher and Hazeel Cult screenshots. Tests reject Hazeel name-only, five-coin,
 chat-only and mismatched completion evidence. Dialogue and completion progress
 integration checks continue to pass. Live Alt1 verification is still needed.
+
+## Area Tasks v4.14
+
+Extend location groups from Lumbridge to all 13 areas (619 tasks). Store explicit page assignments, check complete/unique coverage at catalogue build time, and provide NPC landmarks and floor directions. Keep activity/flexible stops for generated rooms and multi-location tasks. Preserve completion, notes, filters, requirements badges and wiki ordering.

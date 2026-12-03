@@ -133,17 +133,26 @@ for old in removed:
     if len(candidates)==1:replacements[old['page']]=candidates[0]['page']
 location_file=pathlib.Path(__file__).with_name('area-task-locations.json')
 if location_file.exists():
-    route=json.loads(location_file.read_text(encoding='utf8'))
+    location_data=json.loads(location_file.read_text(encoding='utf8'))
+    routes=location_data.get('routes',[location_data])
     task_by_page={t['page']:t for t in active_tasks}
-    for order,group in enumerate(route['groups']):
-        for page in group['tasks']:
-            assert page in task_by_page,('Location target missing',page)
-            task_by_page[page]['location']={k:group[k] for k in ('id','name','page','where')}
-            task_by_page[page]['location'].update(area=route['area'],order=order)
-    for npc in route['npcs']:
-        for page in npc['tasks']:
-            assert page in task_by_page,('NPC target missing',page)
-            task_by_page[page].setdefault('npcs',[]).append({k:npc[k] for k in ('name','page','where')})
+    assigned=set()
+    for route in routes:
+        expected={t['page'] for g in groups if g['area']==route['area'] for t in g['tasks']}
+        actual=[]
+        for order,group in enumerate(route['groups']):
+            for page in group['tasks']:
+                assert page in expected,('Location target missing or wrong area',page,route['area'])
+                assert page not in assigned,('Duplicate location target',page)
+                assigned.add(page);actual.append(page)
+                task_by_page[page]['location']={k:group[k] for k in ('id','name','page','where')}
+                task_by_page[page]['location'].update(area=route['area'],order=order)
+        assert set(actual)==expected,('Incomplete area locations',route['area'],expected-set(actual))
+        for npc in route['npcs']:
+            for page in npc['tasks']:
+                assert page in expected,('NPC target missing or wrong area',page)
+                task_by_page[page].setdefault('npcs',[]).append({k:npc[k] for k in ('name','page','where')})
+    assert assigned==set(task_by_page),('Missing locations',set(task_by_page)-assigned)
 ids=[t['page'] for g in groups for t in g['tasks']];assert len(ids)==len(set(ids)), 'Duplicate task pages'
 result={'updated':datetime.date.today().isoformat(),'source':'https://runescape.wiki/w/Area_Tasks_achievements','license':'CC BY-NC-SA 3.0','replacements':replacements,'excludedRemovedTasks':[t['page'] for t in removed],'verifiedTaskPages':len(raw_pages),'groups':groups}
 out=pathlib.Path(__file__).resolve().parent.parent/'area-tasks-data.json';out.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')),encoding='utf8')

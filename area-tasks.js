@@ -122,7 +122,7 @@
             });});
             displayGroups.sort(function(a,b){return a.area.localeCompare(b.area)||a.rank-b.rank;});
         }
-        if(prefs.order!=='wiki')list.appendChild(node('p','task-route-note',located?'Nearby stops are grouped across tiers. Gather your items first; requirements still apply.':'Location grouping currently covers Lumbridge. This area uses wiki order.'));
+        if(prefs.order!=='wiki')list.appendChild(node('p','task-route-note',located?'Nearby stops are grouped across tiers. Multi-location tasks and generated rooms use activity groups. Gather your items first.':'This selection uses wiki order.'));
         displayGroups.forEach(function(g){
             var tasks=g.tasks.filter(function(t){return (!prefs.hide||!state.done[t.page])&&(!query||[t.name,t.description,t.requirements,t.notes,state.notes[t.page]||'',g.area,g.tier].join(' ').toLowerCase().indexOf(query)!==-1);});
             if(!tasks.length)return;
@@ -151,7 +151,7 @@
     function loadCatalogue() {
         if(catalogue){render();return;}if(loading)return;loading=true;$('task-list').textContent='Loading area tasks…';
         var base=location.protocol==='file:'?'https://mcgowanandrew1993.github.io/rs3-quest-helper-assist-fix/':location.href;
-        fetch(new URL('area-tasks-data.json?v=4.13',base).href).then(function(r){if(!r.ok)throw Error('Could not load tasks ('+r.status+').');return r.json();}).then(function(data){
+        fetch(new URL('area-tasks-data.json?v=4.14',base).href).then(function(r){if(!r.ok)throw Error('Could not load tasks ('+r.status+').');return r.json();}).then(function(data){
             if(!data.groups||!data.groups.length)throw Error('Task catalogue is empty.');catalogue=data;var areas=[];
             catalogue.groups.forEach(function(g){if(areas.indexOf(g.area)<0)areas.push(g.area);g.tasks.forEach(function(t){byPage[t.page]={area:g.area,tier:g.tier};});});
             var migrated=false;
