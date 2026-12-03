@@ -1,0 +1,94 @@
+/* Manual Area Tasks tracker. Catalogue: RuneScape Wiki, CC BY-NC-SA 3.0.
+ * Task progress uses its own storage key; no WikiSync/player API calls.
+ */
+(function () {
+    'use strict';
+    var KEY = 'rs3qh-area-tasks-v1', PREFS = 'rs3qh-area-task-prefs-v1', PREFIX = 'RS3QH-TASKS1:';
+    var catalogue = null, byPage = {}, state = load(KEY, {done:{},notes:{}}), prefs = load(PREFS,{area:'',tier:'',hide:false});
+    var undoState = null, loading = false;
+    if (!state.done || typeof state.done !== 'object') state.done = {};
+    if (!state.notes || typeof state.notes !== 'object') state.notes = {};
+    function $(id) { return document.getElementById(id); }
+    function load(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (_) { return fallback; } }
+    function save() { try { localStorage.setItem(KEY,JSON.stringify(state)); } catch (_) { message('Could not save task progress. Export a backup before closing.'); } }
+    function savePrefs() { try { localStorage.setItem(PREFS,JSON.stringify(prefs)); } catch (_) {} }
+    function node(tag, cls, text) { var n=document.createElement(tag); if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n; }
+    function link(title,label) { var a=node('a',null,label || title);a.href='https://runescape.wiki/w/'+encodeURIComponent(title.replace(/ /g,'_'));a.target='_blank';a.rel='noopener';return a; }
+    function count(tasks) { return tasks.filter(function(t){return state.done[t.page]===true;}).length; }
+    function allTasks() { return catalogue.groups.reduce(function(a,g){return a.concat(g.tasks);},[]); }
+    function message(text) { $('task-backup-status').textContent=text; }
+    function change(fn) { undoState=JSON.stringify(state);fn();save();render(); }
+    function mark(task,done) { change(function(){if(done)state.done[task.page]=true;else delete state.done[task.page];}); }
+    function norm(s) { return String(s).toLowerCase().replace(/[^a-z0-9]/g,''); }
+    function decode(code) {
+        if(typeof code!=='string' || code.length>2000000 || code.trim().indexOf(PREFIX)!==0)throw Error('Paste an Area Tasks backup code starting with '+PREFIX);
+        var value=JSON.parse(decodeURIComponent(escape(atob(code.trim().slice(PREFIX.length)))));
+        if(!value || value.version!==1 || !value.done || typeof value.done!=='object' || Array.isArray(value.done))throw Error('Invalid task backup.');
+        var done={},notes={};
+        Object.keys(value.done).forEach(function(k){if(byPage[k] && value.done[k]===true)done[k]=true;});
+        Object.keys(value.notes||{}).forEach(function(k){if(byPage[k] && typeof value.notes[k]==='string')notes[k]=value.notes[k].slice(0,2000);});
+        return {done:done,notes:notes};
+    }
+    function exportCode() { return PREFIX+btoa(unescape(encodeURIComponent(JSON.stringify({version:1,done:state.done,notes:state.notes})))); }
+    function render() {
+        if(!catalogue)return;
+        var list=$('task-list'),query=$('task-search').value.trim().toLowerCase();list.replaceChildren();
+        var selected=catalogue.groups.filter(function(g){return (!prefs.area||g.area===prefs.area)&&(!prefs.tier||g.tier===prefs.tier);});
+        var scope=selected.reduce(function(a,g){return a.concat(g.tasks);},[]),total=allTasks();
+        $('task-summary').replaceChildren(node('span',null,count(scope)+' / '+scope.length+' marked complete'+(prefs.area?' in '+prefs.area:' across all areas')));
+        if(undoState){var undo=node('button',null,'Undo last change');undo.onclick=function(){state=JSON.parse(undoState);undoState=null;save();render();};$('task-summary').appendChild(undo);}
+        var tiers=$('task-tiers');tiers.replaceChildren();
+        var available=[''];catalogue.groups.forEach(function(g){if((!prefs.area||g.area===prefs.area)&&available.indexOf(g.tier)<0)available.push(g.tier);});
+        available.sort(function(a,b){return ['','Beginner','Easy','Medium','Hard','Elite'].indexOf(a)-['','Beginner','Easy','Medium','Hard','Elite'].indexOf(b);});
+        available.forEach(function(tier){var b=node('button',prefs.tier===tier?'active':'',tier||'All tiers');b.setAttribute('aria-pressed',String(prefs.tier===tier));b.onclick=function(){prefs.tier=tier;savePrefs();render();};tiers.appendChild(b);});
+        if(!prefs.area&&!query&&!prefs.tier){
+            var areas=[];catalogue.groups.forEach(function(g){if(areas.indexOf(g.area)<0)areas.push(g.area);});
+            areas.forEach(function(area){var tasks=total.filter(function(t){return byPage[t.page].area===area;}),done=count(tasks);if(prefs.hide&&done===tasks.length)return;
+                var b=node('button','task-area-card');b.append(node('strong',null,area),node('span',null,done+' / '+tasks.length+' complete'));
+                var progress=node('progress');progress.max=tasks.length;progress.value=done;progress.setAttribute('aria-label',area+' progress');b.appendChild(progress);
+                b.onclick=function(){prefs.area=area;prefs.tier='';$('task-area').value=area;savePrefs();render();};list.appendChild(b);
+            });
+            if(!list.childElementCount)list.appendChild(node('p','task-empty','All areas marked complete. Untick Hide completed to review them.'));
+            return;
+        }
+        var shown=0;
+        selected.forEach(function(g){
+            var tasks=g.tasks.filter(function(t){return (!prefs.hide||!state.done[t.page])&&(!query||[t.name,t.description,t.requirements,t.notes,state.notes[t.page]||'',g.area,g.tier].join(' ').toLowerCase().indexOf(query)!==-1);});
+            if(!tasks.length)return;
+            var group=node('section','task-group'),header=node('div','task-group-header');
+            header.appendChild(node('h2',null,g.area+' · '+g.tier));header.appendChild(node('span',null,count(g.tasks)+' / '+g.tasks.length));group.appendChild(header);
+            var tools=node('div','task-actions');tools.appendChild(link(g.page,'Tier guide & rewards'));
+            var complete=node('button',null,'Mark tier complete'),armed=false,timer;
+            complete.onclick=function(){if(!armed){armed=true;complete.textContent='Confirm all '+g.tasks.length+' tasks?';timer=setTimeout(function(){armed=false;complete.textContent='Mark tier complete';},3000);return;}clearTimeout(timer);change(function(){g.tasks.forEach(function(t){state.done[t.page]=true;});});};
+            tools.appendChild(complete);group.appendChild(tools);
+            tasks.forEach(function(t){shown++;var card=node('article','task-card'+(state.done[t.page]?' task-done':''));card.dataset.task=t.page;
+                var label=node('label','task-title'),check=node('input');check.type='checkbox';check.checked=state.done[t.page]===true;check.setAttribute('aria-label','Complete '+t.name);check.onchange=function(){mark(t,check.checked);};
+                label.append(check,node('strong',null,t.name));card.append(label,node('p','task-description',t.description));
+                var details=node('details','task-details');details.appendChild(node('summary',null,'Requirements, notes & guide'));
+                details.appendChild(node('h3',null,'Requirements'));details.appendChild(node('p','task-copy',t.requirements||'See the wiki guide.'));
+                if(t.notes){details.appendChild(node('h3',null,'How to complete'));details.appendChild(node('p','task-copy',t.notes));}
+                details.appendChild(link(t.page,'Open full task guide'));
+                var noteLabel=node('label','task-note-label','Your notes'),note=node('textarea');note.rows=2;note.maxLength=2000;note.value=state.notes[t.page]||'';note.placeholder='Items to bring, route, or a reminder…';note.setAttribute('aria-label','Notes for '+t.name);note.oninput=function(){state.notes[t.page]=note.value;save();};noteLabel.appendChild(note);details.appendChild(noteLabel);card.appendChild(details);group.appendChild(card);
+            });list.appendChild(group);
+        });
+        if(!shown)list.appendChild(node('p','task-empty',query?'No matching tasks in these filters. Choose All areas / All tiers to widen the search.':'No uncompleted tasks in these filters. Untick Hide completed to review them.'));
+    }
+    function loadCatalogue() {
+        if(catalogue){render();return;}if(loading)return;loading=true;$('task-list').textContent='Loading area tasks…';
+        var base=location.protocol==='file:'?'https://mcgowanandrew1993.github.io/rs3-quest-helper-assist-fix/':location.href;
+        fetch(new URL('area-tasks-data.json?v=4.9',base).href).then(function(r){if(!r.ok)throw Error('Could not load tasks ('+r.status+').');return r.json();}).then(function(data){
+            if(!data.groups||!data.groups.length)throw Error('Task catalogue is empty.');catalogue=data;var areas=[];
+            catalogue.groups.forEach(function(g){if(areas.indexOf(g.area)<0)areas.push(g.area);g.tasks.forEach(function(t){byPage[t.page]={area:g.area,tier:g.tier};});});
+            areas.forEach(function(area){var option=node('option',null,area);option.value=area;$('task-area').appendChild(option);});
+            if(areas.indexOf(prefs.area)<0)prefs.area='';if(!catalogue.groups.some(function(g){return (!prefs.area||g.area===prefs.area)&&g.tier===prefs.tier;}))prefs.tier='';
+            $('task-area').value=prefs.area;render();
+        }).catch(function(error){$('task-list').replaceChildren(node('p','task-empty',error.message));var retry=node('button',null,'Try again');retry.onclick=loadCatalogue;$('task-list').appendChild(retry);}).finally(function(){loading=false;});
+    }
+    $('tab-tasks').onclick=function(){window.dispatchEvent(new Event('rs3qh:open-tasks'));loadCatalogue();};
+    $('task-search').oninput=render;
+    $('task-area').onchange=function(){prefs.area=this.value;prefs.tier='';savePrefs();render();};
+    $('task-hide-done').checked=!!prefs.hide;$('task-hide-done').onchange=function(){prefs.hide=this.checked;savePrefs();render();};
+    $('task-export').onclick=function(){if(!catalogue)return;var field=$('task-backup-code');field.value=exportCode();field.focus();field.select();var copied=false;try{copied=document.execCommand('copy');}catch(_){}message(copied?'Task backup copied. Save it somewhere safe.':'Task backup ready. Copy the code and save it somewhere safe.');};
+    $('task-import').onclick=function(){if(!catalogue)return;try{var data=decode($('task-backup-code').value),added=0;change(function(){Object.keys(data.done).forEach(function(k){if(!state.done[k]){state.done[k]=true;added++;}});Object.keys(data.notes).forEach(function(k){if(!state.notes[k])state.notes[k]=data.notes[k];});});$('task-backup-code').value='';message('Imported '+added+' additional completed tasks. Existing completion and notes were kept.');}catch(error){message(error.message);}};
+    window.AreaTaskTracker={decode:decode,exportCode:exportCode,normalise:norm};
+})();

@@ -2358,7 +2358,7 @@
 				setAssistStatus("Assist: any option works on this screen — pick whichever you like.");
 			} else if (allMatches.length) {
 				drawOptionBoxes(allMatches, pos, img);
-				setAssistStatus((dialogReader.usingButtonFallback ? "Assist: button fallback v4.8 — highlighted \"" : "Assist: highlighted \"") +
+				setAssistStatus((dialogReader.usingButtonFallback ? "Assist: button fallback v4.9 — highlighted \"" : "Assist: highlighted \"") +
 					(allMatches[0].text || ("option " + (dlg.opts.indexOf(allMatches[0]) + 1))) + "\"" +
 					(matchedTarget.subIndex !== null ? " (sub-step)" : ""));
 			} else {
@@ -3590,6 +3590,11 @@
 	}
 
 	function goHome() {
+		show("view-tasks", false);
+		document.getElementById("tab-quests").classList.add("active");
+		document.getElementById("tab-quests").setAttribute("aria-pressed", "true");
+		document.getElementById("tab-tasks").classList.remove("active");
+		document.getElementById("tab-tasks").setAttribute("aria-pressed", "false");
 		guide = null;
 		flatSteps = [];
 		setOverlay(false);
@@ -3687,6 +3692,16 @@
 	}
 
 	function init() {
+		window.addEventListener("rs3qh:open-tasks", function () {
+			goHome();
+			show("view-home", false);
+			show("view-tasks", true);
+			document.getElementById("tab-quests").classList.remove("active");
+			document.getElementById("tab-quests").setAttribute("aria-pressed", "false");
+			document.getElementById("tab-tasks").classList.add("active");
+			document.getElementById("tab-tasks").setAttribute("aria-pressed", "true");
+		});
+		document.getElementById("tab-quests").addEventListener("click", goHome);
 		var reloadTest = document.getElementById("refresh-test-app");
 		if (reloadTest) reloadTest.addEventListener("click", function () { location.reload(); });
 		applyTheme();

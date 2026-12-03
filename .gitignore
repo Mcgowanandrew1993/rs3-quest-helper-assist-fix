@@ -4,3 +4,5 @@ FEEDBACK.md
 DROP-ALERT-PLAN.md
 HANDOVER.md
 REDDIT-*.md
+.task-wiki-cache/
+__pycache__/

@@ -1,12 +1,30 @@
 # RS3 Quest Helper: Assist fixes
 
-An unofficial fork of [Kiddsh9331/rs3-quest-helper](https://github.com/Kiddsh9331/rs3-quest-helper). Current patch version: **4.8**.
+An unofficial fork of [Kiddsh9331/rs3-quest-helper](https://github.com/Kiddsh9331/rs3-quest-helper). Current patch version: **4.9**.
 
 ## Changes
 
-- v4.8: migrate quest syncing to Jagex's Adventurer's Log API, accepting its
+- v4.9: add a manual Area Tasks tracker with 620 tasks across 13 areas and
+  52 tiers, descriptions, requirements, wiki notes, personal notes, search,
+  completion filters, confirmed whole-tier completion and undo.
+
+### Area Tasks
+
+Choose **Area Tasks** beside Quests. Pick an area and difficulty, then tick
+tasks you have completed in game. **Mark tier complete** needs a second click
+and can be undone. **Hide completed** only hides your marked tasks; this version
+does not scan the game interface or call WikiSync. Quest syncing stays separate.
+
+Task progress and personal notes are saved locally. Use **Import / export task
+progress** for task backups; the existing quest backup does not contain them.
+Import adds completion and preserves existing notes. Wiki text is adapted from
+the RuneScape Wiki under CC BY-NC-SA 3.0, with source links in the tracker and
+each task's full guide. Refresh the bundled catalogue with Python's standard
+library using `python tools/build-area-tasks.py`.
+
+- v4.9: migrate quest syncing to Jagex's Adventurer's Log API, accepting its
   quest-ID map and eligibility fields; retain local completion overrides.
-- v4.8: read changed dialogue fonts with local Tesseract OCR when the original
+- v4.9: read changed dialogue fonts with local Tesseract OCR when the original
   bitmap font reader fails. Pixel-keyed results prevent stale menu evidence.
 
 - Modern dialogue-option detection when the original frame reader fails.
@@ -17,14 +35,14 @@ An unofficial fork of [Kiddsh9331/rs3-quest-helper](https://github.com/Kiddsh933
 - Local reward OCR that also works when Alt1 caches the page under a file address.
 
 Walking, combat and item interactions remain manual. Dialogue Auto was confirmed
-in live Alt1 on the tested setup. The latest v4.8 worker fix passes browser tests
+in live Alt1 on the tested setup. The latest v4.9 worker fix passes browser tests
 from HTTP and file-backed origins, but live Alt1 confirmation is pending.
 
 ## Hosted installation
 
 Open https://mcgowanandrew1993.github.io/rs3-quest-helper-assist-fix/index.html
 in Alt1's browser and use the Add to Alt1 banner. The installed app is named
-**RS3 Quest Helper - Assist Fix** and displays **Assist Fix v4.8**.
+**RS3 Quest Helper - Assist Fix** and displays **Assist Fix v4.9**.
 No local server is required for the hosted installation.
 
 Before switching from the local app, export progress in its settings. Import
