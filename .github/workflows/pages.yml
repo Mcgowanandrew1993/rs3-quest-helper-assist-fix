@@ -33,9 +33,39 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v6.0.0
       - name: Upload artifact
+        id: upload
         uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: '.'
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5.0.1
+        # Use the uploader's exact artifact ID. The Pages action's separate
+        # artifact-service lookup is returning an empty list after upload.
+        uses: actions/github-script@v8
+        env:
+          PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        with:
+          script: |
+            const artifactId = Number(process.env.PAGES_ARTIFACT_ID);
+            if (!Number.isSafeInteger(artifactId) || artifactId <= 0) {
+              throw new Error('The Pages upload did not return an artifact ID');
+            }
+            const {owner, repo} = context.repo;
+            const {data: deployment} = await github.request('POST /repos/{owner}/{repo}/pages/deployments', {
+              owner, repo, artifact_id: artifactId,
+              pages_build_version: context.sha, oidc_token: await core.getIDToken()
+            });
+            const id = deployment.id || deployment.status_url.split('/').pop();
+            core.setOutput('page_url', deployment.html_url);
+            for (let attempt = 0; attempt < 60; attempt++) {
+              const {data} = await github.request('GET /repos/{owner}/{repo}/pages/deployments/{deployment_id}', {
+                owner, repo, deployment_id: id
+              });
+              core.info('Pages deployment: ' + data.status);
+              if (data.status === 'succeed') return;
+              if (['deployment_failed', 'deployment_content_failed', 'deployment_cancelled', 'deployment_lost'].includes(data.status)) {
+                throw new Error('Pages deployment failed: ' + data.status);
+              }
+              await new Promise(resolve => setTimeout(resolve, 5000));
+            }
+            throw new Error('Timed out waiting for Pages deployment');
