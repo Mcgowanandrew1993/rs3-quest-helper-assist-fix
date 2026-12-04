@@ -34,3 +34,5 @@ The v4.3 worker fix was tested in browsers from HTTP and file-backed origins;
 live Alt1 verification of that latest worker fix is still pending.
 
 Ironman order: `node tests/ironman-order.cjs` covers table parsing, notes/miniguide exclusion, duplicate suppression, unlisted quests and independent cache expiry. `node tests/ironman-order-browser.cjs` verifies the option, displayed order, persisted selection and explanatory note. Uses the same Playwright/Chrome environment as the Area Tasks browser checks.
+
+Pathway sync: `node tests/pathway-sync.cjs` checks quest/level metadata and conservative completion. An optional wiki-file argument validates the live source. `node tests/pathway-sync-browser.cjs` checks inferred ticks, errands, displayed levels and persisted manual unticks.

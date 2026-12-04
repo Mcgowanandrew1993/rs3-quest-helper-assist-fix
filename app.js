@@ -192,7 +192,7 @@
 	function fetchGuide(title, cb, errcb) {
 		var cache = load(GUIDE_CACHE_KEY, {});
 		var hit = cache[title];
-		if (hit && Date.now() - hit.ts < GUIDE_TTL_MS) {
+		if (hit && Date.now() - hit.ts < GUIDE_TTL_MS && (title !== PATHWAY_TITLE || hit.data.pathwaySyncVersion === 1)) {
 			cb(hit.data);
 			return;
 		}
@@ -204,6 +204,7 @@
 			var parsed = title === PATHWAY_TITLE
 				? parsePathwayGuide(data.parse.wikitext["*"])
 				: parseQuickGuide(data.parse.wikitext["*"]);
+			if(title===PATHWAY_TITLE)parsed.pathwaySyncVersion=1;
 			parsed.title = title;
 			parsed.name = guideDisplayName(title);
 			cache[title] = { ts: Date.now(), data: parsed };
@@ -1063,6 +1064,34 @@
 
 	var PATHWAY_TITLE = "Ironman Mode/Guide/Efficient Ironman Pathway Guide";
 
+    function pathwayStepMetadata(raw,text) {
+        var quests=[],m,re=/\{\{QuestIcon\|([^|}]+)(?:\|[^}]*)?\}\}/gi;
+        while((m=re.exec(raw))!==null)quests.push(m[1].trim());
+        var extra=raw.replace(/\{\{QuestIcon\|[^}]+\}\}/gi,'').replace(/<sup>.*?<\/sup>/gi,'');
+        extra=extractChat(cleanMarkup(resolveTemplates(extra))).text.replace(/[()\s]/g,'');
+        var skills=[];
+        if(/^Train your /i.test(text)){
+            var sentence=text.split('.')[0],parts=/([^\d]+?) to (?:level )?(\d+)/gi;
+            while((m=parts.exec(sentence))!==null){
+                var names=m[1].replace(/^Train your /i,'').replace(/^\s*and\s*/i,'').split(/,?\s+and\s+|,\s*/);
+                names.forEach(function(name){var key=normName(name.trim());if(/^(attack|strength|defence|constitution|ranged|magic|prayer|necromancy|summoning|agility|thieving|crafting|fletching|mining|smithing|fishing|cooking|firemaking|woodcutting|runecrafting|slayer|farming|construction|hunter|herblore|divination|dungeoneering|invention|archaeology)$/.test(key))skills.push({name:name.trim(),key:key,level:Number(m[2])});});
+            }
+        }
+        return {quests:quests,skills:skills,questOnly:quests.length>0&&!extra};
+    }
+    function pathwayStepStatus(data) {
+        var meta=data.pathwaySync;if(!meta)return {done:false,text:''};
+        if(meta.quests.length){
+            var completed=meta.quests.filter(function(name){return rmStatuses&&rmStatuses[normName(name)]==='COMPLETED'||Object.keys(progress).some(function(title){return title!==PATHWAY_TITLE&&normName(title.replace(/\/Quick guide$/,''))===normName(name)&&progress[title].completed===true;});}).length;
+            return {done:meta.questOnly&&completed===meta.quests.length,text:completed+' / '+meta.quests.length+' quests completed'+(!meta.questOnly?' · other actions need checking':'')};
+        }
+        if(meta.skills.length){var known=true,met=true;
+            var labels=meta.skills.map(function(req){var value=rmSkills&&rmSkills[req.key];if(value===undefined||value===null)known=false;else if(value<req.level)met=false;return req.name+' '+(value===undefined||value===null?'?':value)+' / '+req.level;});
+            return {done:known&&met,text:labels.join(' · ')};
+        }
+        return {done:false,text:''};
+    }
+
 	function parsePathwayGuide(wikitext) {
 		var main = wikitext.split(/\n=\s*Miniguides\s*=/)[0];
 		var sections = [];
@@ -1125,6 +1154,7 @@
 				}
 				current.steps.push({
 					text: act.text,
+					pathwaySync: pathwayStepMetadata(cells[0] || "", act.text),
 					chat: act.chat || null,
 					maps: act.maps.concat(note.maps),
 					images: act.images.concat(note.images),
@@ -2382,7 +2412,7 @@
 				setAssistStatus("Assist: any option works on this screen — pick whichever you like.");
 			} else if (allMatches.length) {
 				drawOptionBoxes(allMatches, pos, img);
-				setAssistStatus((dialogReader.usingButtonFallback ? "Assist: button fallback v4.15 — highlighted \"" : "Assist: highlighted \"") +
+				setAssistStatus((dialogReader.usingButtonFallback ? "Assist: button fallback v4.16 — highlighted \"" : "Assist: highlighted \"") +
 					(allMatches[0].text || ("option " + (dlg.opts.indexOf(allMatches[0]) + 1))) + "\"" +
 					(matchedTarget.subIndex !== null ? " (sub-step)" : ""));
 			} else {
@@ -2837,7 +2867,9 @@
 	}
 
 	function isDone(step) {
-		return !!questProgress().done[stepKey(step)];
+		var p=questProgress(),key=stepKey(step);
+		if(guide.title===PATHWAY_TITLE){if(p.syncUndone&&p.syncUndone[key])return false;if(p.done[key])return true;return pathwayStepStatus(guide.sections[step.sectionIndex].steps[step.stepIndex]).done;}
+		return !!p.done[key];
 	}
 
 	function isSubDone(step, k) {
@@ -2900,6 +2932,7 @@
 
 	function setDone(step, done) {
 		var p = questProgress();
+		if(guide.title===PATHWAY_TITLE){if(!p.syncUndone)p.syncUndone={};if(done)delete p.syncUndone[stepKey(step)];else p.syncUndone[stepKey(step)]=true;}
 		if (!done) delete p.completed;
 		if (done) p.done[stepKey(step)] = true;
 		else delete p.done[stepKey(step)];
@@ -3330,6 +3363,7 @@
 		// step (ticking a sub-step, toggling an item, a background scan).
 		var prevScroll = main.scrollTop;
 		main.innerHTML = "";
+		if(guide.title===PATHWAY_TITLE)main.appendChild(el("div","status","Quests and explicit level goals use your synced data. Other errands stay manual. You can untick a synced step to keep it pending."));
 		var cur = currentStep();
 		var doneCount = 0;
 
@@ -3356,6 +3390,7 @@
 
 				var body = el("div", "step-text");
 				appendLinkedText(body, stepData.text, stepData.links);
+				if(guide.title===PATHWAY_TITLE){var synced=pathwayStepStatus(stepData);if(synced.text)body.appendChild(el("span","step-note","Sync: "+synced.text));}
 				if (stepData.chat) body.appendChild(el("span", "chip", "Chat: " + stepData.chat));
 				(stepData.maps || []).forEach(function (m) { body.appendChild(mapChip(m)); });
 				if (stepData.note) body.appendChild(el("span", "step-note", stepData.note));
@@ -3638,6 +3673,7 @@
 		rmStatuses = parsed.statuses;
 		rmEligible = parsed.eligible || null;
 		rmSkills = parsed.skills || {};
+		if(guide&&guide.title===PATHWAY_TITLE)renderSteps();
 		window.dispatchEvent(new Event("rs3qh:player-sync"));
 		var done = 0;
 		Object.keys(rmStatuses).forEach(function (k) { if (rmStatuses[k] === "COMPLETED") done++; });
@@ -4206,6 +4242,8 @@
 		questLockNote: questLockNote,
 		locationLockNote: locationLockNote,
 		fetchRuneMetrics: fetchRuneMetrics,
+		pathwayStepMetadata: pathwayStepMetadata,
+		pathwayStepStatus: pathwayStepStatus,
 		parsePathwayGuide: parsePathwayGuide,
 		parseFullGuideImages: parseFullGuideImages,
 		bestStepForCaption: bestStepForCaption,

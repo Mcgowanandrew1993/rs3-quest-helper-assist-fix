@@ -1,8 +1,10 @@
 # RS3 Quest Helper: Assist fixes
 
-An unofficial fork of [Kiddsh9331/rs3-quest-helper](https://github.com/Kiddsh9331/rs3-quest-helper). Current patch version: **4.15**.
+An unofficial fork of [Kiddsh9331/rs3-quest-helper](https://github.com/Kiddsh9331/rs3-quest-helper). Current patch version: **4.16**.
 
 ## Changes
+
+- v4.16: the full Ironman pathway now recognises synced quest completions and explicit training targets. Mixed quest/errand rows show partial quest progress; shopping, travel and unlocks remain manual. Manual unticks override inferred completion and persist. Old pathway cache entries refresh without invalidating other quest caches or progress.
 
 - v4.15: add a separate Ironman pathway quest order from the wiki Efficient Ironman Pathway Guide. Read quest icons from main activity cells only, ignore training rows/notes/miniguides, deduplicate quests, and place unlisted quests last. Cache independently for one day. The pinned full guide retains the training and gathering steps.
 

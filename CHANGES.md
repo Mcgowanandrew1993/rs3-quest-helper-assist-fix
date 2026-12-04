@@ -135,3 +135,7 @@ Extend location groups from Lumbridge to all 13 areas (619 tasks). Store explici
 ## Ironman pathway order v4.15
 
 Add a separate quest sort using the main Efficient Ironman Pathway Guide activity cells, preserving first quest occurrence and ignoring quest mentions in notes/miniguides. Keep unlisted quests at the end and show a reminder to follow training/gathering steps in the pinned full guide. Independent one-day cache; existing general optimal/timeline order and progress remain unchanged.
+
+## Ironman pathway sync v4.16
+
+Attach quest and explicit training-goal metadata when parsing the pathway. Infer checklist completion from synced quests/levels, refresh an open pathway on player sync and show current/target levels. Do not infer miscellaneous errands from cumulative level columns. Preserve manual ticks and allow persistent untick overrides.
