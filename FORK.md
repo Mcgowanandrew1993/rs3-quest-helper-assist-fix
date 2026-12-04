@@ -1,8 +1,10 @@
 # RS3 Quest Helper: Assist fixes
 
-An unofficial fork of [Kiddsh9331/rs3-quest-helper](https://github.com/Kiddsh9331/rs3-quest-helper). Current patch version: **4.14**.
+An unofficial fork of [Kiddsh9331/rs3-quest-helper](https://github.com/Kiddsh9331/rs3-quest-helper). Current patch version: **4.15**.
 
 ## Changes
+
+- v4.15: add a separate Ironman pathway quest order from the wiki Efficient Ironman Pathway Guide. Read quest icons from main activity cells only, ignore training rows/notes/miniguides, deduplicate quests, and place unlisted quests last. Cache independently for one day. The pinned full guide retains the training and gathering steps.
 
 - v4.14: extend location/activity groups to all 619 tasks across all 13 areas, with NPC directions and existing in-helper information links. Multi-location tasks, mobile NPCs and generated dungeon rooms are labelled explicitly; wiki order remains available.
 

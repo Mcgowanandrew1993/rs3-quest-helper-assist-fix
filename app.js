@@ -21,6 +21,8 @@
 	var RM_URL = "https://secure.runescape.com/m=adventurers-log/api/v1/playerData/";
 	var RM_CACHE_KEY = "rs3qh-rm-v4";
 	var RM_TTL_MS = 30 * 60 * 1000;
+	var IRONMAN_ORDER_CACHE_KEY = "rs3qh-ironman-order-v1";
+	var ironmanRank = null;
 	var ORDER_CACHE_KEY = "rs3qh-order-v1";
 	var ORDER_TTL_MS = 7 * 24 * 3600 * 1000;
 	var TIMELINE_CACHE_KEY = "rs3qh-timeline-v2";
@@ -333,6 +335,26 @@
 			cb(rank);
 		}, errcb);
 	}
+
+    // Only activity cells in the main pathway count. Notes/miniguides often
+    // mention quests out of order; row IDs can name skilling activities.
+    function parseIronmanOrder(wikitext) {
+        var main=wikitext.split(/\r?\n=\s*Miniguides\s*=/i)[0],rank={},n=0;
+        main.split(/\r?\n\|-/).slice(1).forEach(function(row){
+            var cell=row.split(/\r?\n\|/)[1] || '',re=/\{\{QuestIcon\|([^|}]+)(?:\|[^}]*)?\}\}/gi,m;
+            while((m=re.exec(cell))!==null){var key=normName(m[1].trim());if(key&&!Object.prototype.hasOwnProperty.call(rank,key))rank[key]=n++;}
+        });
+        return n?rank:null;
+    }
+    function fetchIronmanOrder(cb,errcb) {
+        var cached=load(IRONMAN_ORDER_CACHE_KEY,null);
+        if(cached&&cached.rank&&Date.now()-cached.ts<24*3600*1000){cb(cached.rank);return;}
+        wikiGet({action:'parse',page:PATHWAY_TITLE,prop:'wikitext'},function(data){
+            var rank=data.parse&&data.parse.wikitext&&parseIronmanOrder(data.parse.wikitext['*']);
+            if(!rank){errcb('Could not read the Ironman pathway quest order.');return;}
+            store(IRONMAN_ORDER_CACHE_KEY,{ts:Date.now(),rank:rank});cb(rank);
+        },errcb);
+    }
 
 	// {{FloorNumber|n}}'s parameter counts the ground floor as 1 (US
 	// convention); UK convention calls that the ground floor and starts
@@ -2360,7 +2382,7 @@
 				setAssistStatus("Assist: any option works on this screen — pick whichever you like.");
 			} else if (allMatches.length) {
 				drawOptionBoxes(allMatches, pos, img);
-				setAssistStatus((dialogReader.usingButtonFallback ? "Assist: button fallback v4.14 — highlighted \"" : "Assist: highlighted \"") +
+				setAssistStatus((dialogReader.usingButtonFallback ? "Assist: button fallback v4.15 — highlighted \"" : "Assist: highlighted \"") +
 					(allMatches[0].text || ("option " + (dlg.opts.indexOf(allMatches[0]) + 1))) + "\"" +
 					(matchedTarget.subIndex !== null ? " (sub-step)" : ""));
 			} else {
@@ -3103,6 +3125,7 @@
 
 	// The rank map behind the current sort mode, if one applies and loaded.
 	function activeRank() {
+		if (prefs.sort === "ironman") return ironmanRank;
 		if (prefs.sort === "optimal") return optimalRank;
 		if (prefs.sort === "timeline") return timelineRank;
 		return null;
@@ -3124,6 +3147,7 @@
 	}
 
 	function renderList() {
+		show("ironman-order-note", prefs.sort === "ironman");
 		rememberCompletedGuides();
 		var filter = document.getElementById("search").value.trim().toLowerCase();
 		var main = document.getElementById("quest-list");
@@ -3673,6 +3697,15 @@
 		});
 	}
 
+    function loadIronmanOrder() {
+        if(ironmanRank){renderList();return;}
+        setStatus('sync-status','Loading Ironman pathway order from the wiki…');
+        fetchIronmanOrder(function(rank){ironmanRank=rank;setStatus('sync-status','');renderList();},function(msg){
+            if(prefs.sort!=='ironman')return;
+            setStatus('sync-status',msg);prefs.sort='az';document.getElementById('sort-mode').value='az';store(PREFS_KEY,prefs);renderList();
+        });
+    }
+
 	function loadTimelineOrder() {
 		if (timelineRank) { renderList(); return; }
 		setStatus("sync-status", "Loading the timeline quest order from the wiki…");
@@ -3690,7 +3723,8 @@
 
 	// Kick off whichever rank data the current sort mode needs.
 	function loadSortData() {
-		if (prefs.sort === "optimal") loadOptimalOrder();
+		if (prefs.sort === "ironman") loadIronmanOrder();
+		else if (prefs.sort === "optimal") loadOptimalOrder();
 		else if (prefs.sort === "timeline") loadTimelineOrder();
 		else renderList();
 	}
@@ -3841,7 +3875,7 @@
 		});
 
 		document.getElementById("btn-clear-cache").addEventListener("click", function () {
-			[INDEX_CACHE_KEY, GUIDE_CACHE_KEY, ORDER_CACHE_KEY, TIMELINE_CACHE_KEY].forEach(function (k) {
+			[INDEX_CACHE_KEY, GUIDE_CACHE_KEY, ORDER_CACHE_KEY, IRONMAN_ORDER_CACHE_KEY, TIMELINE_CACHE_KEY].forEach(function (k) {
 				try { localStorage.removeItem(k); } catch (e) { /* ignore */ }
 			});
 			location.reload();
@@ -4205,6 +4239,8 @@
 			store(PROGRESS_KEY, progress);
 			return { advanced: got, before: before && before.text, after: after && after.text };
 		},
+		parseIronmanOrder: parseIronmanOrder,
+		fetchIronmanOrder: fetchIronmanOrder,
 		parseTimelineOrder: parseTimelineOrder,
 		fetchTimelineOrder: fetchTimelineOrder,
 		overlaySubRows: overlaySubRows,

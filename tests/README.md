@@ -32,3 +32,5 @@ used by the readers are included in dialog-frame.js and completion-frame.js.
 Dialogue Auto was confirmed in live Alt1 on the tested 100% interface setup.
 The v4.3 worker fix was tested in browsers from HTTP and file-backed origins;
 live Alt1 verification of that latest worker fix is still pending.
+
+Ironman order: `node tests/ironman-order.cjs` covers table parsing, notes/miniguide exclusion, duplicate suppression, unlisted quests and independent cache expiry. `node tests/ironman-order-browser.cjs` verifies the option, displayed order, persisted selection and explanatory note. Uses the same Playwright/Chrome environment as the Area Tasks browser checks.

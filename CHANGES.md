@@ -131,3 +131,7 @@ integration checks continue to pass. Live Alt1 verification is still needed.
 ## Area Tasks v4.14
 
 Extend location groups from Lumbridge to all 13 areas (619 tasks). Store explicit page assignments, check complete/unique coverage at catalogue build time, and provide NPC landmarks and floor directions. Keep activity/flexible stops for generated rooms and multi-location tasks. Preserve completion, notes, filters, requirements badges and wiki ordering.
+
+## Ironman pathway order v4.15
+
+Add a separate quest sort using the main Efficient Ironman Pathway Guide activity cells, preserving first quest occurrence and ignoring quest mentions in notes/miniguides. Keep unlisted quests at the end and show a reminder to follow training/gathering steps in the pinned full guide. Independent one-day cache; existing general optimal/timeline order and progress remain unchanged.
